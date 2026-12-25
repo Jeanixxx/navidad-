@@ -125,6 +125,7 @@ footer{text-shadow:0 2px 8px rgba(0,0,0,.8);margin-top:auto;padding-top:18px;fon
 .carta h2{margin:0 0 10px;font:700 clamp(30px,7.6vw,38px)/1.15 var(--fuente);color:var(--h)}
 .texto p{margin:0 0 14px;font:500 var(--tam-t)/1.4 var(--fuente)}
 .texto .pendiente{opacity:.6}
+.texto a{color:var(--h);font-weight:700;text-decoration:underline;text-underline-offset:3px;word-break:break-word}
 .firma{text-align:end;font:700 26px/1.3 var(--fuente);color:var(--fir);margin:6px 0 10px}
 .carta .abajo{height:64px;margin:4px -24px 6px}
 .botones{display:flex;justify-content:flex-end;padding-top:10px}
@@ -208,6 +209,66 @@ footer{text-shadow:0 2px 8px rgba(0,0,0,.8);margin-top:auto;padding-top:18px;fon
 .botones-r .play{width:64px;height:64px;border-radius:50%;background:#f4efe4;color:#0b0b0c;display:grid;place-items:center}
 .botones-r .play svg{width:26px;height:26px}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* Las cinco llaves: aparecen cuando termina la cuenta regresiva */
+.llaves{position:relative;width:min(94vw,470px);margin:16px auto 0;padding:20px 16px 18px;border-radius:22px;text-align:start;background:linear-gradient(180deg,rgba(7,28,44,.86),rgba(5,18,34,.92));box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,196,90,.5),inset 0 0 0 5px rgba(5,18,34,.9),inset 0 0 0 6px rgba(244,196,90,.22);animation:llegan .9s cubic-bezier(.2,.9,.3,1.1)}
+.llaves[hidden]{display:none}
+.llaves::before,.llaves::after{content:"";position:absolute;top:10px;width:26px;height:26px;border:1.5px solid rgba(244,196,90,.55);border-radius:4px;pointer-events:none}
+.llaves::before{left:10px;border-right:0;border-bottom:0}
+.llaves::after{right:10px;border-left:0;border-bottom:0}
+@keyframes llegan{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(4px)}}
+.llaves-top{text-align:center;margin:0 0 14px}
+.llaves-ico{width:40px;height:40px;margin:0 auto 4px;display:block;filter:drop-shadow(0 0 10px rgba(244,196,90,.7))}
+.llaves h2{margin:0;font:600 clamp(26px,6.8vw,32px)/1.1 Fraunces,Georgia,serif;color:var(--gold)}
+.llaves-top p{margin:6px auto 0;max-width:24em;font-size:14px;color:var(--soft)}
+.llave{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid rgba(244,196,90,.16);animation:llegan .7s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--n) * 90ms + .2s)}
+.llave-m{flex:none;width:52px;height:52px;border-radius:50%;padding:5px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.03) 70%);box-shadow:inset 0 0 0 1.5px rgba(244,196,90,.55),0 0 14px rgba(244,196,90,.15)}
+.llave-m svg{width:100%;height:100%;display:block;overflow:visible}
+.llave-c{flex:1}
+.llave label{display:block;cursor:pointer}
+.llave-q{display:block;font:700 11.5px/1.2 Nunito,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.llave-p{display:block;margin:3px 0 8px;font-size:15px;line-height:1.35;color:var(--ink)}
+.llave input{width:100%;min-height:46px;padding:10px 14px;font:16px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1.5px solid rgba(244,196,90,.3);border-radius:12px;transition:border-color .25s,box-shadow .25s,background .25s}
+.llave input::placeholder{color:rgba(185,207,195,.55)}
+.llave input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(244,196,90,.25)}
+.llave.puesta .llave-m{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 18px rgba(244,196,90,.55)}
+.llaves-mal{min-height:1.3em;margin:4px 0 8px;text-align:center;font-size:14px;font-weight:700;color:#ff9aa3}
+.llaves-acc{text-align:center}
+.llaves .sig{display:inline-flex;align-items:center;gap:8px}
+.llaves .sig svg{width:18px;height:18px}
+.llaves.mal{animation:tiembla .4s}
+.llaves.llama{animation:llama 1s ease}
+@keyframes llama{40%{box-shadow:0 0 0 3px rgba(244,196,90,.8),0 0 40px rgba(244,196,90,.6),inset 0 0 0 1px rgba(244,196,90,.5)}}
+.arbol.dormido svg{filter:saturate(.55) brightness(.7)}
+.arbol.dormido .esfera .fig{filter:saturate(.5) brightness(.75) drop-shadow(0 5px 8px rgba(0,0,0,.5))}
+.arbol.despierta{animation:despierta 1.6s ease}
+.arbol.despierta .esfera .fig{animation:mece 4s ease-in-out infinite,sale-fig .9s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:var(--d),calc(var(--k,0) * 140ms + .3s)}
+@keyframes despierta{0%{filter:brightness(.6) saturate(.5)}45%{filter:brightness(1.35) saturate(1.2) drop-shadow(0 0 30px rgba(244,196,90,.55))}100%{filter:none}}
+@keyframes sale-fig{0%{scale:.6;opacity:.4}60%{scale:1.15;opacity:1}100%{scale:1}}
+
+/* Pantalla de espera mientras "se leen" las llaves */
+.pensando{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(45,255,168,.12),transparent 60%),radial-gradient(ellipse 70% 45% at 50% 100%,rgba(123,92,255,.14),transparent 60%),rgba(3,10,22,.96);transition:opacity .9s ease}
+.pensando[hidden]{display:none}
+.pensando.sale{opacity:0}
+.pensando.entra{animation:aparece .6s ease}
+.p-centro{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:0 24px;text-align:center}
+.p-orbita{position:relative;width:min(70vw,250px);aspect-ratio:1}
+.p-aro{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(244,196,90,.32);animation:gira 28s linear infinite}
+.p-aro.dos{inset:16%;border-style:solid;border-color:rgba(125,255,207,.18);animation-duration:18s;animation-direction:reverse}
+.p-aro.tres{inset:30%;border-color:rgba(244,196,90,.14);border-style:dotted;animation-duration:10s}
+.p-giro{position:absolute;inset:0;animation:gira 16s linear infinite}
+.p-fig{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;transform:rotate(var(--a)) translateY(-205%) rotate(calc(var(--a) * -1))}
+.p-fig i{display:block;width:100%;height:100%;animation:gira 16s linear infinite reverse}
+.p-fig svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 8px rgba(244,196,90,.35));animation:late 2.4s ease-in-out infinite;animation-delay:calc(var(--n) * .48s)}
+@keyframes late{50%{filter:drop-shadow(0 0 16px rgba(244,196,90,.9)) brightness(1.2)}}
+.p-estrella{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;translate:-50% -50%;filter:drop-shadow(0 0 18px rgba(244,196,90,.9));animation:brilla 2.4s ease-in-out infinite}
+.p-estrella svg{width:100%;height:100%;display:block}
+.p-chispa{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#fff6d6;box-shadow:0 0 8px 2px rgba(244,196,90,.8);opacity:0;animation:hacia 3.2s ease-in infinite;animation-delay:var(--t)}
+@keyframes hacia{0%{transform:rotate(var(--a)) translateY(var(--r));opacity:0}20%{opacity:1}100%{transform:rotate(calc(var(--a) + 90deg)) translateY(0);opacity:0}}
+.p-estado{min-height:1.3em;margin:0;font:600 clamp(22px,6vw,28px)/1.25 Fraunces,Georgia,serif;color:var(--ink);transition:opacity .5s ease,filter .5s ease,transform .5s ease}
+.p-estado.va{opacity:0;filter:blur(6px);transform:translateY(-6px)}
+.p-barra{width:min(64vw,240px);height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.p-barra i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#2dffa8,var(--gold));box-shadow:0 0 10px rgba(244,196,90,.7);transition:width .6s ease}
+.p-sub{margin:-12px 0 0;font:500 22px/1.2 Caveat,cursive;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -224,6 +285,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <p class="cuenta-t" id="cuentaT">Las cartas se abren en</p>
     <div class="reloj" id="reloj"></div>
   </div>
+  <form class="llaves" id="llaves" hidden novalidate autocomplete="off">
+    <div class="llaves-top">
+      <svg class="llaves-ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#f4c45a" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="24" r="8"/><path d="M24 24h20M38 24v7M44 24v5"/></g><circle cx="16" cy="24" r="3" fill="#f4c45a"/></svg>
+      <h2>Las cinco llaves</h2>
+      <p>Cada sobre guarda un recuerdo. Escribe la respuesta que te toca para que el árbol los deje salir.</p>
+    </div>
+    <div id="llavesLista"></div>
+    <p class="llaves-mal" id="llavesMal" role="alert"></p>
+    <div class="llaves-acc"><button class="sig" id="llavesBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H22M19 12v4"/></g></svg>Usar las llaves</button></div>
+  </form>
   <div class="arbol" id="arbol">
     <svg viewBox="0 0 400 520" id="dibujo" aria-hidden="true"></svg>
   </div>
@@ -238,6 +309,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </section>
   <footer id="firmaPie">Con cariño, Jean</footer>
 </main>
+
+<div class="pensando" id="pensando" role="status" aria-live="polite" hidden>
+  <div class="p-centro">
+    <div class="p-orbita" id="pOrbita" aria-hidden="true"></div>
+    <p class="p-estado" id="pEstado"></p>
+    <div class="p-barra" aria-hidden="true"><i id="pBarra"></i></div>
+  </div>
+</div>
 
 <div class="velo" id="velo" role="dialog" aria-modal="true" aria-label="Sobre">
   <div class="escena" id="escena" data-modo="listo">
@@ -300,8 +379,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 {
 /* Las cartas van cifradas: cada una solo se lee con la respuesta a su pregunta.
    La lista FAMILIA se genera con construir.mjs a partir de fuente-cartas.json. */
-const ES_EJEMPLO = true;          // false cuando estén todas las cartas
-const FIRMA = "Con cariño, Jean";
+const ES_EJEMPLO = false;          // false cuando estén todas las cartas
+const FIRMA = "Jean";
 
 // Hora en que se pueden abrir las cartas (hora de Ciudad de México, -06:00).
 // Para revisarlas antes, abre el link terminado en #vista-previa
@@ -313,46 +392,37 @@ const TEMA = 'arbolito-ensayo-5fcdeeac30207bb74573';
 
 /*<<CARTAS*/
 const ITER = 150000;
+const CLAVE_PAGINA = "+FWPs/cOkjIF1kesbOVgsc0n9/A5CTP/Il75D/guDYc=";
 const FAMILIA = [
  {
   "figura": "aurora",
-  "pregunta": "Ensayo: escribe uno",
-  "pista": "",
-  "cifras": [
-   "GZyRxXxySioe80zQTc0gVEx10UTxuH9BkhGnsajaYFuq6QlImqaGN4d9uzap7J2NP20u6ke25U6DWjUCUqLgSIrjog+9cLYz3F1PaN5Pn5UoGS1H9GliosuVR5Qcc8tYX5msDfj7nvGqGUQBKsNaz1mhR3Bl203+Sc6SI4S41hJGt+2WM5LqY6oEjtRrlAVJOpNlVZZI0NclmkFGr6Sna2aG4SnUterUUrX8GNJzLM3/12xZK/2FvjjxEmT5PFLu0t15EGCZS+NyFtbTJ3uYXSMw1qFKW8HYPaEsAOG1sIc9xK9H"
-  ]
+  "quien": "Mamá",
+  "pregunta": "¿Cómo pasábamos el tiempo mientras yo aprendía a leer y tú cosías?",
+  "oculta": "tSPA1lMnC9iHkB1JXr26u8rshfCgByg/QIcz9EJdmQQPd6HXYzBb7iP70gshEUP2Z5ojBnfNtnuOSNHmupyh6wgSBBu5tEghFFVzPxf22U69SqgpBZwKzWgFiLuJEruS8HA9DdshMqwxv+OCUpX3BfhBkhKVU27mn0j4C9YC5+PT8f0Gx0tIIHTQ5lbpuGHZxhGf6Nu507tr9fAHh563IHT9qlpnKU5P2E8bApZkjtRF9epMA36qdJbhuVxKJlWKvU/UkinoHbOz5SWV+mbLky8WQMc="
  },
  {
   "figura": "casco",
-  "pregunta": "Ensayo: escribe dos",
-  "pista": "",
-  "cifras": [
-   "y/jMHBRSIIBa1mduwVyW1cMZ/Rb2A2Y6dy9oYy1W5FMnZqlRj0RIH5167iCGF/rTIxTw5tKsqwJVkFGpjzlUNvMMNcGGu+3//llU8wKB1DJXPlkaeok1OvPwwOoRbJKb42RhycyPxE9kB0zXcgyO5VJM9utrYEcwTLktqdYzr7JiRcyfYWQMznJvFww3RLIobFQd8q1/Ay3zGpq3DgbtGNz+1Zoo409dMhcHXjxaihJLeiayu2/lGLfF2C4nxJy1ueOJvQif1qIr6f4y+m4NUCA4ard0GFoMjxu0gAnxyAigy2OK"
-  ]
+  "quien": "Papá",
+  "pregunta": "¿Cómo cruzamos el río durante nuestro viaje a Hostoacán?",
+  "oculta": "tSlJ+M6YdaktTQJpwxp9isv3BkWHiugSvZhx9Atgx5rAEPet0YLNxFq/0qkgayfqLMBMbPTxGwDXdYN4Rhp5u5BcCakkjTUXe1SpeJMIgv7U3olvIF0+Rz7PEBRXkEWXFb3QgMRm5euGhSVZnQOxLyZtZ95zFXNGntRem8nE6uelF9L4Ym4+rbzXHOnRZ8QYzb8lid+UFuuDJ1n6+EZuOvWFEfNmByj3UBkhVr7RPljv5STOviXt7wvexTGOY8PZWZqJE1bkkr3otRLDJDkckc3HNDo="
  },
  {
   "figura": "guantes",
-  "pregunta": "Ensayo: escribe tres",
-  "pista": "",
-  "cifras": [
-   "WJRmFtTn7qxEgWvi89Tw1KYMhjW70pwIZ9blQxzzTnOQQCoSYIvD6pYLgAtqnpNzwe8usGg3Tb+WJV9AYNAH4roUUdO+joKS6o3QM5rnyusEOZQY3TEZDWVzEe1D7/N2DlEAqNndXYu+gR4N9VHhKrZrOyRczHfT6QyPRSWQ6oxmbtpzetJcz/mLhjnAvqZxqN62KR0H3E5t0CE/juF8a7iarc+O2wEkDeI+8tEkXruiIJklctbnpZlHjdwfAOyGVLpyQduntuIbVveg1lc9gj12fBoBfgcvVbuQlRxBxEnUUg8il7Y="
-  ]
+  "quien": "Hermano (19)",
+  "pregunta": "¿Cuál era el juego de disparos que jugábamos en casa de la tía Lupita?",
+  "oculta": "H5gbhn4FlpZdIwsE91NVSoYOwr1yW3OVA+yMhRovR7kCFGWfb8QHn/f0fOXxSBYr72V7nWVl/l3ZDDjGczK0FEQlIQsj1K8qLnIccoKA0r1LezW93p8fOx3L7favA0wYjSz0KVFQ4FcmOE4YR9r25qjv5d5YysIPFWPt1t7rWCxrEFJhbtExEJuDsXcRz1fTwHvMULXBEgtmAbkCrcK6eyFcN5E7Aoua19WXb1bmofhL5dQ7uwf63Tt5In2QaORTdRPbaHf2/o0jrOPkEUUQ6U2POGpDDQ=="
  },
  {
   "figura": "clave",
-  "pregunta": "Ensayo: escribe cuatro",
-  "pista": "",
-  "cifras": [
-   "+nheDdYI57juJOsMx7uh8s9mDnwKV7Fhw6WU0VlwaujztMejvZzNNbBKAH8FFXCQvhk7py89rE52y37jvvg5vAPnaULqgf3fCi8L2pxx3EOGMjNHyOaB0P666Bs7cBB45h/ALOCwo2wdmTjlZ8gj9V46aJvzU7uocA6nzZjRGK8aKtzgbVJzG40eyXoj5rV6soLAwxrEfnRFHimyySyoPu8J5JGDkDqzaqlGmAdlS835/WPTqGYCN/EsF/cKJrFjVJ6WdDccs981Fmuhg7t/STaSSPZS9waF46S9ChZC0ijJVmiEiYasIm+n"
-  ]
+  "quien": "Hermana (11)",
+  "pregunta": "¿A qué juego siempre jugamos juntos en Roblox?",
+  "oculta": "uLdJ+fpaLVNwLZezoAjEi2APEv6lFXYsYMQI+E7WGgAsuFEYwuNu1yKXVEIXujoQzOynm5yvRjXpymr0DscZ1UllTfFtYLy+0PwcVKraME+3D4g0kyRc5h3Yec1CUK22f+TLZjqyWfwq0JlVVwEc8VdnH8ny5K+72yESjq4wFe23KAU0APLvA4ipFCizOCHtmRuaohl5GwIhrL9QM3YRbS5gh0jSMdNk5rVBO30cKXS2CYjZ28bhqYQzZKITmZybHdtDzF4IyZvPg72KTmShrY+IZkMld07vpRY="
  },
  {
   "figura": "serpiente",
-  "pregunta": "Ensayo: escribe cinco",
-  "pista": "",
-  "cifras": [
-   "K99JWxB3Xpape/GDHNHLFu7yRTEFOBBRiN5FpI6yLTKD+WVT+JG3A8pWKWfGqMHnShOSc1g9Z3WGUTvdYSARfM88UzTZ2d2/NXtDB0R9uqKf82q2URVdLZL31mJUaIxHyAyjDdRlgIyOxFfHaCHmDUrItWSUmdlfSQ6shAZv4hv2POxiLYdrwVMHYGzZrqEbCsr4qQxwrA8lM+mcufhB5lcshcwwFkxWzkauXp/OHMN2kGyeeYhUTvVxSaLp1gtne0I9msSXUrqz3GTpuxk2alDtvGO3TofOCHqgqoT/HrIHVR8h"
-  ]
+  "quien": "Novia",
+  "pregunta": "¿Dónde me diste el anillo de compromiso?",
+  "oculta": "WSEh655+3YZzjm5ZHGsa0PtYy7IQKqQljoXP+s2leo7UGOdrX1JU4f8uO8WaGpnPCTWZ/s+W6aa2Ah3QAGEC/A3jS751+GSbswTONvIDOwpTelua5NBKCIdWzZMcqWCkRrRALj4PRogqj+gQX8GfjXw7AB3Z8kTW0B4k3Oc36WRzgU2a0/V2w8R/VOMhGC4fFBQGa9BWjxJrDGNkfjWtSC1cA8r2U4uTUnjpSj1pJpwZZenlAPKFsxNpvvIWiaG4LkNqk7mbX6ZJtAQPGkhKssB7peQ="
  }
 ];
 /*CARTAS>>*/
@@ -361,9 +431,24 @@ const FAMILIA = [
 
 const $ = id => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Un párrafo de carta: cada renglón con su salto y [texto](link) solo para links de YouTube. */
+const LINK_OK = /^https:\/\/(www\.)?(youtube\.com\/watch\?v=[\w-]{6,20}|youtu\.be\/[\w-]{6,20})$/;
+function parrafo(x) {
+  const p = document.createElement('p'), re = /\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)/g;
+  const txt = s => s.split('\n').forEach((l, j) => { if (j) p.append(document.createElement('br')); if (l) p.append(l); });
+  let i = 0, m;
+  while ((m = re.exec(x))) {
+    txt(x.slice(i, m.index));
+    if (LINK_OK.test(m[2])) { const a = document.createElement('a'); a.href = m[2]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = m[1]; p.append(a); }
+    else txt(m[1]);
+    i = re.lastIndex;
+  }
+  txt(x.slice(i));
+  return p;
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('aviso').hidden = !ES_EJEMPLO;
-$('firmaPie').textContent = FIRMA;
+// aviso del ensayo siempre visible
+// El pie de la página sigue diciendo «Con cariño, Jean»; la carta firma solo «Jean».
 
 /* Árbol */
 const capas = [[230,440,172],[140,330,132],[68,215,92]];
@@ -840,9 +925,8 @@ const llenar = (i, c) => {
   $('arriba').innerHTML = t.arriba || `<div class="mini">${mini(p.figura)}</div>`;
   $('abajo').innerHTML = t.abajo || '';
   $('para').textContent = c.saludo || '';
-  $('texto').innerHTML = carta
-    ? carta.split(/\n\s*\n/).map(x => `<p>${esc(x.trim())}</p>`).join('')
-    : `<p class="pendiente">Aquí va la carta de Jean.</p>`;
+  if (carta) $('texto').replaceChildren(...carta.split(/\n\s*\n/).map(x => parrafo(x.trim())));
+  else $('texto').innerHTML = `<p class="pendiente">Aquí va la carta de Jean.</p>`;
   $('firma').textContent = FIRMA;
   $('carta').scrollTop = 0;
   document.querySelector(`.esfera[data-i="${i}"]`)?.classList.add('leida');
@@ -863,8 +947,11 @@ const intentar = () => {
   const m = escena.dataset.modo;
   if (m === 'cerrado') { sobre.classList.remove('tiembla'); void sobre.offsetWidth; sobre.classList.add('tiembla'); return; }
   if (m !== 'listo') return;
-  const p = FAMILIA[actual];
-  if (!p.cifras) return abrirCarta(p);
+  const p = FAMILIA[actual], i = actual;
+  if (abiertas[i] || !p.cifras) {
+    sacarCarta(i).then(c => { if (actual === i) abrirCarta(c); }).catch(() => { $('sobreS').textContent = 'No se pudo abrir. Intenta otra vez.'; });
+    return;
+  }
   $('pidePreg').textContent = p.pregunta;
   $('pidePista').textContent = p.pista ? 'Pista: ' + p.pista : '';
   $('pidePista').hidden = !p.pista;
@@ -885,7 +972,7 @@ $('pide').addEventListener('submit', async e => {
   let c = null;
   for (const b of p.cifras) { try { c = await probar(b, resp); break; } catch {} }
   probando = false; $('pideBtn').textContent = 'Abrir el sobre';
-  if (c) { $('resp').value = ''; abrirCarta(c); }
+  if (c) { abiertas[actual] = c; $('resp').value = ''; abrirCarta(c); }
   else {
     const f = $('pide'); f.classList.remove('mal'); void f.offsetWidth; f.classList.add('mal');
     $('pideMal').textContent = 'Esa no es. Intenta otra vez.';
@@ -893,12 +980,113 @@ $('pide').addEventListener('submit', async e => {
   }
 });
 
+/* ===== Las cinco llaves y la pantalla de espera =====
+   Las llaves son de adorno: cualquier texto las acepta. Las cartas van guardadas
+   con CLAVE_PAGINA (oculta, que no se lea a simple vista) o con su respuesta (cifras). */
+const LLAVE_GUARDADA = 'ensayo-llaves-v1';
+const ESTADOS = ['Analizando datos...', 'Desencriptando frases...', 'Extrayendo recuerdos del pasado...'];
+let llavesPrevia = false;
+const llavesUsadas = () => { if (previa()) return llavesPrevia; try { return localStorage.getItem(LLAVE_GUARDADA) === '1'; } catch { return llavesPrevia; } };
+const guardarLlaves = () => { llavesPrevia = true; if (!previa()) try { localStorage.setItem(LLAVE_GUARDADA, '1'); } catch {} };
+const abiertas = {}; // índice -> {saludo, carta, llave}
+let llavePagina = null;
+const abrirOculta = async blob => {
+  if (!llavePagina) llavePagina = await crypto.subtle.importKey('raw', deB64(CLAVE_PAGINA), 'AES-GCM', false, ['decrypt']);
+  const u = deB64(blob);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, llavePagina, u.slice(12))));
+};
+// Lee la carta i según cómo venga guardada; con cifras usa la respuesta escrita (si no abre, queda para su sobre).
+const sacarCarta = async (i, resp) => {
+  const p = FAMILIA[i];
+  if (abiertas[i]) return abiertas[i];
+  if (p.oculta) return (abiertas[i] = await abrirOculta(p.oculta));
+  if (p.cifras) { if (!resp) return null; for (const b of p.cifras) { try { return (abiertas[i] = await probar(b, resp)); } catch {} } return null; }
+  return (abiertas[i] = p);
+};
+// Copia de una figura con sus id renombrados, para que no le gane los degradados a la del árbol.
+const miniAparte = (fig, suf) => {
+  let svg = mini(fig);
+  const ids = [...svg.matchAll(/id="([^"]+)"/g)].map(m => m[1]);
+  for (const id of ids) svg = svg.split(`id="${id}"`).join(`id="${id}-${suf}"`).split(`#${id})`).join(`#${id}-${suf})`).split(`"#${id}"`).join(`"#${id}-${suf}"`);
+  return svg;
+};
+const pintarLlaves = () => {
+  $('llavesLista').innerHTML = FAMILIA.map((p, i) => `
+    <div class="llave" style="--n:${i}">
+      <span class="llave-m">${miniAparte(p.figura, 'll' + i)}</span>
+      <div class="llave-c">
+        <label for="llave${i}"><span class="llave-q">${esc(p.quien || '')}</span><span class="llave-p">${esc(p.pregunta || '')}</span></label>
+        <input id="llave${i}" data-i="${i}" type="text" placeholder="Tu respuesta" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="${i < FAMILIA.length - 1 ? 'next' : 'done'}">
+      </div>
+    </div>`).join('');
+};
+pintarLlaves();
+$('llavesLista').addEventListener('input', e => { const x = e.target.closest('input'); if (x) x.closest('.llave').classList.toggle('puesta', !!x.value.trim()); $('llavesMal').textContent = ''; });
+$('llavesLista').addEventListener('keydown', e => {
+  const x = e.target.closest('input'); if (!x || e.key !== 'Enter') return;
+  const sig = $('llave' + (+x.dataset.i + 1)); if (sig) { e.preventDefault(); sig.focus(); }
+});
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const pintarOrbita = () => {
+  const n = FAMILIA.length;
+  const figs = FAMILIA.map((p, i) => `<span class="p-fig" style="--a:${(360 / n) * i}deg;--n:${i}"><i>${miniAparte(p.figura, 'po' + i)}</i></span>`).join('');
+  const chispas = Array.from({ length: 16 }, (_, k) => `<span class="p-chispa" style="--a:${Math.round(Math.random() * 360)}deg;--r:${(110 + Math.random() * 90).toFixed(0)}%;--t:${(Math.random() * 3.2).toFixed(2)}s"></span>`).join('');
+  $('pOrbita').innerHTML = `<span class="p-aro"></span><span class="p-aro dos"></span><span class="p-aro tres"></span>${chispas}<div class="p-giro">${figs}</div>
+    <span class="p-estrella"><svg viewBox="0 0 100 100"><path fill="#f4c45a" d="M50 6l12.4 28.6L93 37.6 70 58.3 76.6 89 50 73.4 23.4 89 30 58.3 7 37.6l30.6-3z"/><path fill="#fff3c4" opacity=".7" d="M50 20l7 16 17 2-13 11.5 3.8 17L50 58l-14.8 8.5 3.8-17L26 38l17-2z"/></svg></span>`;
+};
+let leyendo = false;
+$('llaves').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (leyendo) return;
+  const resp = FAMILIA.map((_, i) => $('llave' + i).value);
+  if (!resp.some(r => r.trim())) {
+    const f = $('llaves'); f.classList.remove('mal'); void f.offsetWidth; f.classList.add('mal');
+    $('llavesMal').textContent = 'Escribe al menos una respuesta.';
+    $('llave0').focus(); return;
+  }
+  if (!window.crypto?.subtle) { $('llavesMal').textContent = 'Este navegador no puede abrir los sobres. Prueba en otro.'; return; }
+  leyendo = true; document.activeElement?.blur?.();
+  const pantalla = $('pensando'), estado = $('pEstado'), barra = $('pBarra');
+  pintarOrbita(); estado.textContent = ESTADOS[0]; barra.style.width = '4%';
+  pantalla.hidden = false; pantalla.classList.remove('sale'); pantalla.classList.add('entra');
+  const lectura = Promise.all(FAMILIA.map((_, i) => sacarCarta(i, norma(resp[i])).catch(() => null)));
+  const paso = quieto ? 900 : 2700;
+  for (let k = 0; k < ESTADOS.length; k++) {
+    if (k) { estado.classList.add('va'); await espera(500); estado.textContent = ESTADOS[k]; estado.classList.remove('va'); }
+    barra.style.width = Math.round(((k + 1) / ESTADOS.length) * 100) + '%';
+    await espera(paso);
+  }
+  await lectura;
+  guardarLlaves();
+  FAMILIA.forEach((_, i) => { $('llave' + i).value = ''; });
+  tic();
+  const arbol = $('arbol');
+  arbol.classList.remove('despierta'); void arbol.offsetWidth; arbol.classList.add('despierta');
+  setTimeout(() => arbol.classList.remove('despierta'), 3200);
+  arbol.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' });
+  pantalla.classList.add('sale');
+  await espera(900);
+  pantalla.hidden = true; pantalla.classList.remove('sale', 'entra');
+  leyendo = false;
+});
+document.querySelectorAll('.esfera').forEach((b, k) => b.style.setProperty('--k', k));
+const llamarLlaves = () => {
+  const f = $('llaves'); f.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+  f.classList.remove('llama'); void f.offsetWidth; f.classList.add('llama');
+  setTimeout(() => $('llave0').focus({ preventScroll: true }), 500);
+};
+
 let ultimo = '';
 const tic = () => {
   const ms = meta - Date.now();
   $('vp').hidden = !previa();
   $('arbol').classList.toggle('cerrado', !abierto());
+  const faltanLlaves = abierto() && !llavesUsadas();
+  $('llaves').hidden = !faltanLlaves;
+  $('arbol').classList.toggle('dormido', faltanLlaves);
+  $('cuenta').hidden = faltanLlaves;
   textoSobre();
+  if (abierto() && previa()) { $('cuenta').classList.add('listo'); $('cuentaT').textContent = '¡Ya pueden abrir sus sobres!'; $('reloj').innerHTML = ''; ultimo = ''; return; }
   if (ms <= 0) {
     $('cuenta').classList.add('listo');
     $('cuentaT').textContent = '¡Ya pueden abrir sus sobres!';
@@ -917,7 +1105,7 @@ addEventListener('hashchange', tic);
 let toquesEstrella = [];
 $('arbol').addEventListener('click', e => {
   const b = e.target.closest('.esfera');
-  if (b) { origen = b; verSobre(+b.dataset.i); return; }
+  if (b) { if (abierto() && !llavesUsadas()) return llamarLlaves(); origen = b; verSobre(+b.dataset.i); return; }
   if (!e.target.closest('.estrella, .rayos')) return;
   const ahora = Date.now(); toquesEstrella = toquesEstrella.filter(t => ahora - t < 3000).concat(ahora);
   if (toquesEstrella.length >= 5) {
