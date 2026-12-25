@@ -163,20 +163,35 @@ footer{text-shadow:0 2px 8px rgba(0,0,0,.8);margin-top:auto;padding-top:18px;fon
 .carta[data-t=aurora] .botones{background:#e4f0fb;margin:-10px -24px -20px;padding:10px 24px 16px}
 .carta[data-t=aurora] .abajo{margin:6px -24px 0}
 .carta[data-t=aurora] .cerrar{background:rgba(255,255,255,.2);color:#fff}
-/* Mensaje de voz */
-.voz{position:relative;z-index:1;display:flex;align-items:center;gap:14px;width:min(94vw,470px);margin:18px auto 0;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#f4efe4 0 49.6%,#111 50.4% 100%);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:start;color:#111}
-.voz-yy{flex:none;width:64px;height:64px}
+/* Mensaje de voz: yin-yang enorme que no cabe, minimalista, siempre girando */
+.voz{position:relative;z-index:1;align-self:stretch;margin:34px -16px 0;padding:0 20px 34px;overflow:hidden;color:#f4efe4;text-align:center;background:linear-gradient(rgba(11,11,12,0),#0b0b0c 46%)}
+.voz-yy{position:relative;left:50%;width:min(160vw,980px);aspect-ratio:1;translate:-50% 0;margin-bottom:max(-45vw,-275px);-webkit-mask-image:linear-gradient(#000 36%,transparent 70%);mask-image:linear-gradient(#000 36%,transparent 70%);pointer-events:none}
 .voz-yy svg{width:100%;height:100%;display:block}
-.voz-c{flex:1;padding:10px 12px;border-radius:12px;background:rgba(17,17,17,.88);color:#f4efe4}
-.voz h3{margin:0;font:700 19px/1.2 'Shippori Mincho',serif}
-.voz p{margin:4px 0 8px;font-size:14px;color:#d8d2c4}
-.voz-faltan{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.voz-faltan span{position:relative;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08)}
+.voz-yy .yy-gira{animation-duration:46s}
+.voz.libre .voz-yy .yy-gira{animation-duration:14s}
+.voz-c{position:relative;max-width:26em;margin:0 auto}
+.voz-k{margin:0 0 6px;font:700 12px/1 Jost,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#a9a294}
+.voz h3{margin:0;font:600 clamp(26px,7vw,34px)/1.15 'Shippori Mincho',serif;color:#f4efe4}
+.voz p{margin:10px auto 0;font-size:15px;line-height:1.5;color:#d8d2c4}
+.voz-faltan{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+.voz-faltan span{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(244,239,228,.18)}
 .voz-faltan span svg{width:100%;height:100%}
-.voz-faltan .no svg{filter:grayscale(1) brightness(.55);opacity:.6}
-.voz-faltan .si::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:#d9372b;color:#fff;font:700 11px/17px Nunito,sans-serif;text-align:center}
-.voz .sig{margin-top:10px;background:#d9372b}
-.yy-gira{transform-origin:50px 50px;animation:gira 18s linear infinite}
+.voz-faltan .no svg{filter:grayscale(1) brightness(.5);opacity:.55}
+.voz-faltan .si{box-shadow:inset 0 0 0 1.5px #f4efe4}
+.voz-faltan .si::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#d9372b;color:#fff;font:700 11px/18px Nunito,sans-serif;text-align:center}
+.voz .voz-cuenta{margin-top:12px;font:600 14px/1.4 Jost,sans-serif;letter-spacing:.5px;color:#f4efe4}
+.voz .sig{margin-top:16px;background:#d9372b}
+.esfera.leida::after{content:"✓";position:absolute;top:2px;right:-4px;width:20px;height:20px;border-radius:50%;background:#d9372b;color:#fff;font:700 12px/20px Nunito,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+/* Ventana después de leer la carta */
+.aviso-v{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,8,14,.82);backdrop-filter:blur(3px)}
+.aviso-v.ver{display:flex;animation:aparece .4s ease}
+.aviso-c{position:relative;width:min(88vw,360px);padding:26px 22px 22px;border-radius:20px;overflow:hidden;text-align:center;background:#0b0b0c;color:#f4efe4;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(244,239,228,.14);animation:entra .45s cubic-bezier(.2,.9,.3,1.2)}
+.aviso-yy{width:92px;height:92px;margin:0 auto 14px}
+.aviso-yy svg{width:100%;height:100%;display:block}
+.aviso-c p{margin:0;font:600 20px/1.35 'Shippori Mincho',serif}
+.aviso-c small{display:block;margin:12px 0 18px;font:600 14px/1.4 Jost,sans-serif;color:#a9a294}
+.aviso-c .sig{background:#d9372b}
+.yy-gira{.yy-gira{transform-origin:50px 50px;animation:gira 18s linear infinite}
 
 .repro{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;color:#f4efe4;background:radial-gradient(ellipse at 50% 120%,#3a0f0c,transparent 60%),#0b0b0c;overflow:hidden}
 .repro.ver{display:flex;animation:aparece .35s ease}
@@ -209,43 +224,8 @@ footer{text-shadow:0 2px 8px rgba(0,0,0,.8);margin-top:auto;padding-top:18px;fon
 .botones-r .play{width:64px;height:64px;border-radius:50%;background:#f4efe4;color:#0b0b0c;display:grid;place-items:center}
 .botones-r .play svg{width:26px;height:26px}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-/* Las cinco llaves: aparecen cuando termina la cuenta regresiva */
-.llaves{position:relative;width:min(94vw,470px);margin:16px auto 0;padding:20px 16px 18px;border-radius:22px;text-align:start;background:linear-gradient(180deg,rgba(7,28,44,.86),rgba(5,18,34,.92));box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,196,90,.5),inset 0 0 0 5px rgba(5,18,34,.9),inset 0 0 0 6px rgba(244,196,90,.22);animation:llegan .9s cubic-bezier(.2,.9,.3,1.1)}
-.llaves[hidden]{display:none}
-.llaves::before,.llaves::after{content:"";position:absolute;top:10px;width:26px;height:26px;border:1.5px solid rgba(244,196,90,.55);border-radius:4px;pointer-events:none}
-.llaves::before{left:10px;border-right:0;border-bottom:0}
-.llaves::after{right:10px;border-left:0;border-bottom:0}
-@keyframes llegan{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(4px)}}
-.llaves-top{text-align:center;margin:0 0 14px}
-.llaves-ico{width:40px;height:40px;margin:0 auto 4px;display:block;filter:drop-shadow(0 0 10px rgba(244,196,90,.7))}
-.llaves h2{margin:0;font:600 clamp(26px,6.8vw,32px)/1.1 Fraunces,Georgia,serif;color:var(--gold)}
-.llaves-top p{margin:6px auto 0;max-width:24em;font-size:14px;color:var(--soft)}
-.llave{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid rgba(244,196,90,.16);animation:llegan .7s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--n) * 90ms + .2s)}
-.llave-m{flex:none;width:52px;height:52px;border-radius:50%;padding:5px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.03) 70%);box-shadow:inset 0 0 0 1.5px rgba(244,196,90,.55),0 0 14px rgba(244,196,90,.15)}
-.llave-m svg{width:100%;height:100%;display:block;overflow:visible}
-.llave-c{flex:1}
-.llave label{display:block;cursor:pointer}
-.llave-q{display:block;font:700 11.5px/1.2 Nunito,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
-.llave-p{display:block;margin:3px 0 8px;font-size:15px;line-height:1.35;color:var(--ink)}
-.llave input{width:100%;min-height:46px;padding:10px 14px;font:16px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1.5px solid rgba(244,196,90,.3);border-radius:12px;transition:border-color .25s,box-shadow .25s,background .25s}
-.llave input::placeholder{color:rgba(185,207,195,.55)}
-.llave input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(244,196,90,.25)}
-.llave.puesta .llave-m{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 18px rgba(244,196,90,.55)}
-.llaves-mal{min-height:1.3em;margin:4px 0 8px;text-align:center;font-size:14px;font-weight:700;color:#ff9aa3}
-.llaves-acc{text-align:center}
-.llaves .sig{display:inline-flex;align-items:center;gap:8px}
-.llaves .sig svg{width:18px;height:18px}
-.llaves.mal{animation:tiembla .4s}
-.llaves.llama{animation:llama 1s ease}
-@keyframes llama{40%{box-shadow:0 0 0 3px rgba(244,196,90,.8),0 0 40px rgba(244,196,90,.6),inset 0 0 0 1px rgba(244,196,90,.5)}}
-.arbol.dormido svg{filter:saturate(.55) brightness(.7)}
-.arbol.dormido .esfera .fig{filter:saturate(.5) brightness(.75) drop-shadow(0 5px 8px rgba(0,0,0,.5))}
-.arbol.despierta{animation:despierta 1.6s ease}
-.arbol.despierta .esfera .fig{animation:mece 4s ease-in-out infinite,sale-fig .9s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:var(--d),calc(var(--k,0) * 140ms + .3s)}
-@keyframes despierta{0%{filter:brightness(.6) saturate(.5)}45%{filter:brightness(1.35) saturate(1.2) drop-shadow(0 0 30px rgba(244,196,90,.55))}100%{filter:none}}
-@keyframes sale-fig{0%{scale:.6;opacity:.4}60%{scale:1.15;opacity:1}100%{scale:1}}
 
-/* Pantalla de espera mientras "se leen" las llaves */
+/* Pantalla de espera mientras "se lee" la respuesta */
 .pensando{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(45,255,168,.12),transparent 60%),radial-gradient(ellipse 70% 45% at 50% 100%,rgba(123,92,255,.14),transparent 60%),rgba(3,10,22,.96);transition:opacity .9s ease}
 .pensando[hidden]{display:none}
 .pensando.sale{opacity:0}
@@ -285,25 +265,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <p class="cuenta-t" id="cuentaT">Las cartas se abren en</p>
     <div class="reloj" id="reloj"></div>
   </div>
-  <form class="llaves" id="llaves" hidden novalidate autocomplete="off">
-    <div class="llaves-top">
-      <svg class="llaves-ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#f4c45a" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="24" r="8"/><path d="M24 24h20M38 24v7M44 24v5"/></g><circle cx="16" cy="24" r="3" fill="#f4c45a"/></svg>
-      <h2>Las cinco llaves</h2>
-      <p>Cada sobre guarda un recuerdo. Escribe la respuesta que te toca para que el árbol los deje salir.</p>
-    </div>
-    <div id="llavesLista"></div>
-    <p class="llaves-mal" id="llavesMal" role="alert"></p>
-    <div class="llaves-acc"><button class="sig" id="llavesBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H22M19 12v4"/></g></svg>Usar las llaves</button></div>
-  </form>
   <div class="arbol" id="arbol">
     <svg viewBox="0 0 400 520" id="dibujo" aria-hidden="true"></svg>
   </div>
-  <section class="voz" id="voz">
-    <div class="voz-yy" id="vozYY"></div>
+  <section class="voz" id="voz" aria-labelledby="vozH">
+    <div class="voz-yy" id="vozYY" aria-hidden="true"></div>
     <div class="voz-c">
-      <h3>Mensaje de voz de Jean</h3>
-      <p id="vozTxt">Se desbloquea cuando las cinco cartas se hayan abierto. Ábranlas todas en este mismo celular.</p>
+      <p class="voz-k">Mensaje de voz</p>
+      <h3 id="vozH">El audio que están esperando</h3>
+      <p id="vozTxt">Se abre cuando las cinco cartas estén leídas.</p>
       <div class="voz-faltan" id="vozFaltan"></div>
+      <p class="voz-cuenta" id="vozCuenta"></p>
       <button type="button" class="sig" id="vozBtn" hidden>Escuchar el mensaje</button>
     </div>
   </section>
@@ -350,6 +322,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </article>
 </div>
 
+<div class="aviso-v" id="avisoV" role="dialog" aria-modal="true" aria-labelledby="avisoT">
+  <div class="aviso-c">
+    <div class="aviso-yy" id="avisoYY" aria-hidden="true"></div>
+    <p id="avisoT">Espero que puedas escuchar el audio una vez que las 5 cartas estén abiertas.</p>
+    <small id="avisoN"></small>
+    <button type="button" class="sig" id="avisoBtn">Volver al árbol</button>
+  </div>
+</div>
+
 <div class="repro" id="repro" role="dialog" aria-modal="true" aria-label="Mensaje de voz de Jean">
   <div class="marca" id="marca" aria-hidden="true"></div>
   <svg class="enso" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 C78 9 92 32 90 54 C88 78 66 92 46 90 C22 88 8 68 11 46 C13 30 26 16 44 12" fill="none" stroke="#f4efe4" stroke-width="7" stroke-linecap="round" opacity=".9"/><path d="M44 12 C40 13 36 15 33 17" fill="none" stroke="#f4efe4" stroke-width="3" stroke-linecap="round"/></svg>
@@ -392,37 +373,37 @@ const TEMA = 'arbolito-a7c04e4ae900176eb5afc98db5a048';
 
 /*<<CARTAS*/
 const ITER = 150000;
-const CLAVE_PAGINA = "PXrkSYlk3do93Vx4renCMYt0m3UIha00xn5PG+8qW3c=";
+const CLAVE_PAGINA = "fP3+ymD4ejDwbyFy87ydGlUGingGF1F6GDfNlP4awOM=";
 const FAMILIA = [
  {
   "figura": "aurora",
   "quien": "Mamá",
   "pregunta": "¿Cómo pasábamos el tiempo mientras yo aprendía a leer y tú cosías?",
-  "oculta": "kakk9jZPG+8kh/lgPDjYugVTarRMA/hX+VsqWGG3gtkLZjJb9a9A1lTfNyveoKullw84MlOUMYXc8EoGKZYCgq2G6h+ISO1Htf4JPQIXwujQjjPtBE8azsYy2pQPI+r+VZxZ27DB4WG2O5vh7HYI/EDgHbTVjCGxCoRJzLYgmIzQvpMniAzRJjUGCR5waL2sgZlZKlurT04Caq2hyl6MTnZ4HKjRnc3D4ZRDlN9RhT8jjKmCwg9SdxEgn5DJgXIkiJqxF6I/T1rNF5hiIwoCbtND1tY38CZ3DHayFG/x6cjgesXa+qpMuWAwjIErfq6UdvduIU7aPl1EfGjaa4eUzIs2oI5r5/tRaqrsSBokC7HD/Pup6srEV86Iuhw/nfm1Fae/E4cYd33/R6b0jAKQKavDl2pG1cXRD0Sg/PoaEsthGZ/Sm3WVdrpMgoEqbMRTsAcC427qYf8/ihDA2FW/Y/SCzaDyRaJMuftjCDwrZQxhjIihGtV82Xa5ShWuOnQfv6FxAv2UYUW63X+JTUCKq6pqUK9eEYxrpH+3vMzmJ4Bh/QfCA1uOm6G45S/nw2Uq/X1x3fnX16s9LycYoG3fjSyuxSD3IcJeS4kReAKd4Xq2VOkEIqp20wzuBiIR/Lvf8GxRyHZJ4OcW6x0gXzh/Tr5nO5hHDcOPXnaUbGeXbkKcnyK/qIWakuLoyfXv8ZWMUGLXAFgHvULbY4qVOYg3jN945YunDp+hsK+THsNVRUx8i014JkJJ1NZbf0te50UBj563vnX7GsR7i9LVySC6hayQk+jGsasimnz88Gf/D9BjJFuFaaxSTHoXfjxIPJNvnIzLK+XRCxU/IJLWMEio0PVt63FN5PDk0qR1/1g7BpiW+IyH5UzfUmOuQVANo5CLTYw+U7mOVA7uh4eCMeuqFd6EiRFWR/HgpMKXEwxkR1JdBI01YAtasOkZQcO86s7jbCEiFmDV8UEzWavcdvI1hNQqliuvI+Dc2xWLvkUfzZSGnptrR2ROgihn7i8nRS8Q/aL//0ePr2nO/dQwuGpAEh5g5ciNIdwLkeVjhC/f6FB/pEgN5fTy1fpMVBtYZ8dGPIm5JnH3oYiLU5v6EfYgaB1YFEJX6Tc6gsf44fCDG1L7Z4vdqDuUgvON5w6UvelSmHtQv1iRlqEoEjF7EBYvh/6lsIz4uq/X3bEi+/wveKsYV/CD7ZlGR9D+CT5lmO5SIGC6B8ZdEfIseyeHWD6isQJKsqKsR/85"
+  "oculta": "kCdsrAp29afqtoFWc1RM21EE7EswEOsB+VdeG/ZL+PJ8k3XpEcgQOgcaxTtLURq96IRSb8z94o04tCHs4Ty04hL4pHNLiB917zg46QdtHDsDSoZV+ogOqlJW/nj6Rl5c4ygos9KgIbhuXPhfrgZYAjSKGxMVezKrhACuGXFBmeX5mu8BWviY3bz6Yzvc+Mn8YE6tEtFretTjt3aYX/2g0hZMD/ttf/d0NzTWbumzc78E8VILLksOB2wENlxR7XRYVhwSCu+q5BLpBUhSPWCcxXmH+Ld5ontuh0p468+Jq6bagbufuDFblW4tsMZVyQ4jwL1mx8WQ7nR9DGPK8xbq2jm2Mpp0b8GQ4CT28WQ+ORRDEo8ppPJphYihxzm3rDFnbLdPWXfRpVPKpuPaseXagpvyyTobXV0PSexYhGAMfQiUvzk359namvPuJuTiMbqAzB6KKLyz7fHhiw2bmCPR5BT9D7nHkcDhDQuqt8oqJ+dbVC9Y3OI4tqDOKCrLGjVcV2bEG+yDMr9+FMKa0B5+VFEnwVtr+sh78X4YURe4PqDT5CBf/0IaTrJUc2i+WnYd0P/2HjEC8nEhyXTX6IeG3h7J48xduUK7bS06F/4mEO/uOm+IZrPMCLzzd7raytXb3OwFZWjjyomKNarlDB/DoCE9x10ZdFNUW0p0ROpyu5tFZCsF0OnZNlb8hq7At188+T3UdWYqZm62rpUictpYlVVdaeXaus90TrwQZVtICa4e0i2p242LcT1LZSpkcpT/RzbKarB67JkmUExxumxBsIHqxfqMI7opGaHELJxZ7f6W/FQ6HfyBpLKUxJIhKnIaFno1yse4Mxo9opu8fGnWmc6b3gZYtiiVDQRxExcCmn5MG06MCE0cveUmP97v5IJ1Xmt1Ra0s8UJlorV2oWgZCzv6TtthKS9TztLIUfj62IyQI8Pt+eRIDGMELAefbAKt0lcQA4TBjbHnquYNJVR3+hu2/1U9vD6mXNAXzwkPg0m+dOYncj1dBIorDeEwo7FbBaCdfrhftC2tlVrmJJ39iKrThB6GrLWic3cIFZQSTvRXEj5B/cDoDRVSijrbcvt+vKHP3YQDeaQBTB4ePN4anvQ7WW4Dzqi3aGRhM1nRLtBjuJs28FZ0hBZ6gvCd1HEwjUoIPjaPdBoXABIm0ondNsAq1SzWy3lIy3fZXNFTa3jcfyrGv+HhRHtEIjjzUZA+WkQP30W1wS4O5qy7XpUb0rC0abwHMzvK"
  },
  {
   "figura": "casco",
   "quien": "Papá",
   "pregunta": "¿Cómo cruzamos el río durante nuestro viaje a Hostoacán?",
-  "oculta": "B+e0w7TlAeGeLcu5mMxfvvS2oBZav6+ARyPGvGL47cC2+Oi9YoS93pABtXr5ffeahIliXtEgQRwI1TK0cmem2ccFwua0jSPaPsIvhCg1b9ahPQSnbRu0XHc2ryovwY03JpKFPu6ST1zp8JVWdevh+aiGUD3oox/v7TxMy2pFERSbjuLXm3hIdk5GVxiY2DBX5MXRAQlG1EjOkzRFFfXTu5LxdBwl70z9tilv5wQGltibfkbqkWBbWcU/MIwaTwVsWs7xLxb2Yc2AT/6i/nZ8KJBduPlN+N7uRiT00Y8hAw5PTohDv6h6IgjF22WyNqWiFziSxdnGAJI+CC1CSWQLk5ziRvM5cdEj/p4bjyXmG7qSZgc8S59qmkVc/FqCurZ2w+gLWVzbXYq3P1bzmgwwneN5qKDzLrAmdacyBzSfTWURMfp5j7BZ30hTn9Wolonc06yon7wQiP2YidB3w8rwhIjpAicnhls/lSHxsil9ypvfziIQQY+JpY02IVo5spynANp6g53anb43zu9kxaRjEZB/0dzoN0jKy0FvyEKes6GZEo+gHkPqxJ3ecB/sLsdeXU2rYHcxIh+FwGmsIC7cTWyA1vETKwIeWWueAVyk+vKGUYllcvOHpNBlaPU7CoSb5j+WG1Nk3fyOrYPF+XaCTUcGnCN4cFqnhy8vPioum2Gcm3hGrWWmauJr6ntp5Bzrp20Z1EKfhSXQy0UKid/Gy0Xi3490uwIUa7hNlU1pMt8="
+  "oculta": "Kb5fPuiewpauOJmmcE7szUP+qGfHoEfKTfK0yrxGujEjVBG4ZLIIit5llIH9n9mlwGpplF5f0HIHvVr+yp1e+QP9h44oOEb7USXaz/77SYQRGmQOC7Be2ZIkSCADNSZcJZfkW+HwlBCJPZGPY0VIaJItWq67blWGE028sBtL66mBim8rugnKP2Ck10WaP1jUWvGG29tlEsuyKHiUo6qzlhHbkCy8RM87mgIeBTeq23pj3ufmW/pokV4OPJizXk4adXK4PO9CCXkFUVgLotL0B+QXlM/xxjj9/fWufA0Jz9BXsb75Z4heN+7P0dd2c8W/xLr4/DZGIyx4CuXZqWmRYEMt9mbuybGPrzE+LFxzPUis3mBzkhspeM0z7C0ozq3YNssDKKUMn74gKLG1DPkUIjvyigbYTMoPBGWOdEGegVoXzT+9M2gaFqoIpg6UBLFgUjLKMzbuwjuOLdeSF1aAgCtKPw3RS6Vy2CzHKmBf5O8MjcEs3bpnpi6NVpY7BneMIstEEMFa7xnuDYrbIEr4K63A4GRbL6tRVrhSjJ+g13NDjbNatMzuc6T8OzXNkRNHB9/L5LmLw4W2BGHCxtxEbtc9UeTddVapD+2zQ9rv2pTeknr5Nfdo234qWkKzmr8ky+DC63x/R3STl91m7V2bXTbD56zeyxGKuWarA8CQQ1cFGJEPr0Oke4nwKqYNlF8e1sL2doky4760c2l9ShVG1ORc2MBcQjQQ+9kNgKgVCyE="
  },
  {
   "figura": "guantes",
   "quien": "Hermano (19)",
   "pregunta": "¿Cuál era el juego de disparos que jugábamos en casa de la tía Lupita?",
-  "oculta": "IVPJxyElLvNKy/FZ7FHeKclV6oaQ8p/HJy0Q8uUECKxCHTIH3u838hLj1iz4tS1tmGEtlt1yGB5wBbiIsPT+KKAPxZoWCTvqSJsCJGILVdXwz8DINqF9u9KFZlD+TpcWl/rovUnTMnzw7+RNFZKNHfyaTkeDO82eXBzV3bLRkcv1/njypbnped98v0TfHfZdcHI61uDRcO9VbQ11BN87DqK2zsFsf0iQ8IlHuChrQ06fyjBCLVR+0f70pTx+jjWSJqdBMJbECti1e9Uwbjp4/hd2UtPZQYUERj3qKM8UhEn7afLKHTxTo7RuTM/lpJKd2nnqmKOyk+A4gHjeU+paB4YvTHCpZvkP+H1dTKnAAdp0pudAY9/5GHWPys72K6M5vrARNg4uVQD2CcNur/qEJsXe87hxHgNRUYBM9xMWl6y/jjPRDf/raUmFSH7xZ8lXHz9JW1XtoSYEAdaxt9zxL5XKH1Dh4ep2JdY1C57Dk7xvw4j+ULx4uBPQaHMLkXhaFu1iuDb8ij60thahfyJa8ekv3h0klEX+xlBXTdA7I6kkg1WSsAcpsfs/6lGsTajULAhkMc/c3L1inX9o+AXWeIBjdvJoJHb5cFGsXq8JbmPQ6EGmKanuY2arDNeo974sNyvCMn6oLlKCmp+GbTCnmijOLsUkdrOXDBq3YGj8X1FAu28Jrwh3KUFcSsv/N8l5s+0GrpZVKZlMW5yyEVMAGsTaAtzs+HlHaYuPnTlHw4apSQq0eEF+ej0RBDvbWE54KuaLEuxUHuxHmB+RCa/EmP/FxXQy4zI0E0FXj6aCVaPPE4w8Nmqe44uZf4xIDeL3R8sIkaIzUORWwO2bDbB9hqtDhYHFfcnSZwYqNn/pzvCWW9APsxAUU80wDZ97y8W+pI3Zs8EatGZTWXN9jsVHwbVBst6D+qhECow2JQlj/h0Z3H3xpamk4B8/+O9NNGLW76LBxPSRTFN26dF/vsOxTzqD0f7cqFkyQJMpPwzo6xZULEpcZnbpP3GI0tRmXZau/Z5q533uS01OqjitVH0z/KAlyfEfmCm8zz5UY8/WI/EAI8HTXxu74I4JPi/H54pKb9R2ZPJBM8k9jy6KNO5BuGYc7+ArCHUYYkIwsI/xyWaWF6Kw6wN7SRNsbjwE3Z8Z9PhT2q/bzcnHuzn7wuNL8VZO0kg2zFukcRJ4gyF8voVTkaA+w3/71HMizTU4VVCdRl4+J0Ej9pJ8Ar7PhGBsgFbv8RRcaSM8GRndVAatzCfQ941W0IwOCd6iln31xebnYrs4mt+StenNGOPTNV5YbyZtbX9KZODrzsnvk4cmzkw2uiUzndxGZcuKcq2pzgJl634Dt/c64KXx7sz4SsH3iY0Z0v8HsbduKXS+PJICn0qmscfjJsbZiu2SM28TWsmadvABJjAz4NG5jicw+3V4wSXBehd4gAug1rI6saEdRvH8s/p9gG4fri7ZNFCbt9AA9ShRqDWHat/h3MAGU8WwOGZI69mTK8u71PChoPXRV16M77jVLdzbsAa0t7W6luoCxkGOfGZGrAnwbob2B3Y4qOVLx0Qxhv4ydBm7vAjOdqmrEc2BC0nMFUOYS+wdyWNKf3d9j8hjJs1p2fq+ej2da+Lg0evqhkvzkgl3/J8i+2pYWZVYY/i9hoWN/5o6p6PuxoFekGK30aJLWms35PxjvbzUFfPLn9FYvHLf6DZ7+ek+QhDUmgUsC6q2a3kt75exKoPdF22vDS2hgNLh3hRW69B8EmjaL/CnQyQTznd6g1sMVA=="
+  "oculta": "N2d64fXevJd/TCPtAaRf3IR6u4XZY/fjXkSu9ZHC8gPfOag3gMhCQ2p8dtQxr2xyQEHlRTydQIqIjvF5Kptgt5FyMZ5rMGiQxwQlUdmFrwhCSoNIp6WymYzIZuiEAGIluMMCiFRG6jqE+94TfqZTxgYgMcDBBvMKkwtLell2XlIsyxjieMJxuuSU+hU3mzMN2POxXyx5JlTqVNzx0aHSU1Yo3cK7khIh0shD8+sLQdeZDg7PW8Cg3zTsvpKUTASvgzUw61hKP+A9WRByXv7g2i34MLF14lv+w/m7CY6gLeHHd7uZfOcMgybP3llM6IJPThCPsZnuirfS2rVmS2ovLotDEotbUU8fw6W3pSxztOZMzdCWmKueqXrIyxexw/eYogI0Sg5L2WZ0SCPned/zL4o6pnbe1OxJ5KHgvTai+0k1arteSLAMXv0CfI0xdf3QG82jl0VF3zovTrSGfUiJzuKlUlWDl2N8Z3p+0DJMNHSKlEUCBlkQnnHMcuvSof9Nk2eriTqUH8J320Lpp64WjBr7T9Ie7UX24w3iUzIV9C2qHRM38WCAYEE/1VvoSO3xspV1OD3CrGJnbdxEELIWVy1csndgviXqQOY4JtlEe6YTzx7djtiXfqMVvERQjTVVRpZF1eE180bJimh2eW1J7VvdifZKY83oTnLOFgMiNkyNfXaIeMYs1EGxmaKC++Kl2U4TUsV/b+R6OqFMHhrsTzZQYr9Gb5AF+yLxpPZXcWQxYaVa2JS2E+l0Sdx+pFwZFQmOIwVAzys3r9/V6n78GRiyyDdF8Cxc6AJ42Fg+RTqwm4b2jZHUj0Hozs8y1XnChoc7N4U2o++w6zOKvL15tSZtnpRHm9czKEg/c3L9RUe3+0msTx29tJQl4eaQNOk+IKCehBv24aitbIqZwxu93jSHYLk++RS1SPFlydx4rgbnAtkNAiOQqZTcrYW9K9HJKRMIuCG0L2T0/1ZWOZgOeRJi/FJp0VyWwcxY9yehvX2xlAgV/OI2+oab34X87FilWyJr63X1TqCO4JQ3Yj02JUsDzPjqAg8Y1DncM+lQ2iuLQ4Q/0V8Wgc90G7ungPnNtBBO/sYLNZlh9RsgP2NeT/dXGbOKH/BOEGEKCV4xsgsPIa28FkRz6tJgurABd2IH+OmundcVFf2Zzg95/ST5YF3QGeL6v0FwdlFe+iISWrA6pS9aZ687dx9nE8C2t0DSgKF6ShExLxs4oxKb3lnvKAV2+emxZnz0dRAw13u5NV5Dvc6TOPmWKFXyvZGGvf3p29AXFrXj/pa1br9Er2WKYI00iftUjjjUZwavHpbNdXzb/lLYg0/OVv4tTIBd9BGcxzi3XuUX/V2nIdKUub/C/v5bkyJiq8kydojlKURU7d5RN3J81MVbRHeDzkRnxzzfPyWnNbsGAkZts5SvhFnU3tWdljNpDOBzBYiKuYCPVQqqaosWhGUoXm1wPOjRfYL45aAObfrlRep1jewNGevdYfz5EK/SpmQDvRCjRnYxqAQAnFKA4LQjJMQyhcvElJh0OXqxqN/J6rsnCVyGS4oQe0RgQyGDjlXgAzCMoz9K+uN4yhpy2et38dYv6xD/ANr4aNZj5/KXA5N2wONMlO/jzCtHLrWgXhnhwTDiwlCu5MXgs5vkZBr4gxCtSlBFNjpt9rOhQzTF3OZvG1IAH1ysk4Y43gbXBka9QuqNi6CaEMMt6xRdKoov07TxZMjAcSmOMPFJpOnEuPgJYc+/Ywk0MzGYE7rckozZcs9scdrMaszcJw=="
  },
  {
   "figura": "clave",
   "quien": "Hermana (11)",
   "pregunta": "¿A qué juego siempre jugamos juntos en Roblox?",
-  "oculta": "9/z8VQq7oWqmtrRVkp70t59R2I1By4p6XHw/uk05l7jJxvfso8XngFtIt4y6AskHGS05gFjj4YoZ2ZwIcbCVfu1d//QVtYB13MMmoYyGyQmB4L/f2hJqBvmZfa+JFmUEwCZ4KRjGFgK+hsTQTbhfyomY857hCIfPpK4BRXc0Zd/FE+jZF+tsqa+sDTnr0NHnEY/m9C3GJgRm16XDwKvl/so8l0fGtYvsGHe1LuO4N6JTLQxNPOGCQL4Kfr6qreR74dvMX0Gj7zGO6CdakhmtinjuPswbOTrS0bNI/UKYssWU/B4faO46wm/cVsBfhnwpWTd+6F87/6FIgq56y2+I6CwBZZ9MIPPpUvGVErE57A01LRsR0ZYDks+PyZI8HwcTgI9UrPfbUCDhwRdoU1LYGr9XgYB+CE3fpwrjbETx3TkSvdxdbJcEvHlx+8jUQVXhmhQy49LAZd9yWC2lorMqzCfiXwVmBF7AyNX2E+ZaTPSsxiFZ29bD2x0yFyZPWPEGRuTqL4latEhGpSGYHiCvgfYBbTcujmNCeQIvV+4c+kZwRWNPmEwvA3UgLEuFJ75PkXFmzbj4uRgb0tn//BwNqZUhjXz+xx+G/z3AuSXoix/p9RjJcFNkEcduZAPY6+BezJOzgXBEDiGvS8I6I+a8c1j+lB406ozVd+zk4xDGjPAsd+cTTta4rE8Gnyjb0hqU4HtkkazZiPp0pKezhkW8D4MPOC7TKL66I7XKyAJI6Y9FpUgw4d5RKoKGXZQ4AObt92BRfIsolDNGz6YWvYf4kI3oHRoBfYOod4+0Q49ma/KHX77FH/82oOmwTOtn8ZTp6w9P0A67EvPcbbkK1BcAUlnB4KUYGAE2VjkdrXNlPXPOseGrWoAKU3/sbRG44PK2T1UmgKqc4SyeewUMmrTIknwcaZYmBJb/n9dCk0zZY5sZRQ47v1jNVfwmczsn5j1WUwtWq7Uc685DhIphOLIhAYR8vYR6qbzQlXljZjl48ZADtgfllYMOwlCBu3kx8X6cc7HSZtFMtCy3CSNVOyd6S/ELCe4X1yTIPMXLgrbsZxs0P8WAeMY9eGXvJLsEwVInf2ny3lBEGvkV2Rm+WvFxWld6IC8motNjEmKrKkAGzmwXQ6kS6Pof5o4aRpryXWdTv57Ih+inVL2+AAAKgt0yHNCFXKKQFT9WlSnVqFN9X1o5hi2iPW243XbtarPbGA7JLAqIxoIjSy8ZUhT+hToTGd6+ME04oE6OKWOUGmOgaVvg43wnqNf7FeOQRZcOwHgoLKS3MuCEJj4oTcp93IPelFM/upAeaYppUn3REQ4ACk8LmWOXsV3+OgsdsmQdVS9MPogRs1fAkuA7XbBmsd9tTDQ9G4qHcY/4E7IGal10d7qdOew5fc5IqyzW/j0LUHJuslRpmOim03GU/TMIdklvWUebbop/cBILWVqX0m6G0I3tFAP7nugmS+OF0ONv1CFg/kaT3jWijKS2YbpNB6/IrNa4FNbSNRO7muMmHmz6GlqbPUb/Rh0hGccDzQLkhRREu/O9V+gqHk3CPnZy9MtJy1aHkm81Rqpxgv+Jvg3ko/9AC1NzleNGLQ8qgmAlrxwIn+aIzAzhPrUVQbeKPYppMndeodbgJB1cvHLRblwgU3EB/OVosV2LhiNUC/PPL9W1GBOM8WnaX5QuwfWdIyk7Zhy863rov0MHuFpeA2ASgapsRlBCoEzTJiQM7yqd8ZuD0V3xX3hcbnffDYmj00iLHw=="
+  "oculta": "UanBfBmH9gMMnPxlzix9ySt0UdYr7x3SGKHhECOvPTY+QVVnDp3YuVJp74sTfrVkB4StG4PMxSYRgNuk8t2MWdTJxzXXErV1kzKh0evju3/k8jDkg9A7g2WluLfP0FFOFngLOE5PcSz24ErqlMLF9Xl6X5SJA7WMPaHGnI0VldZijqaQ8gUsNJfUknx07Ds1MN8rwH5Tr82RdZmwrSyjjdzWKStk2fKyN4VY39kQuwxIivuKcHinvYlMYCxcKuRtP0lF6e/+3svgw9WyDPfyrlyqvUP5wYwW9Hrzu+g1qrWLON3F/S7V+wG8ha8dT1gCiVO1+X/4Y1WkYiWc8jD+fPw6+EFCFAwD36KIFOMJT3aVslfJwe8Y63h2XYFB3pPTIQICklWCIO1r1kOu3H6rqYYbXxZdbj4cw4Uir/JstwWaW7epnzGxhJEzRuI8+aw728vWYt94Q1yQ8jHxsueXfwJpIGK+zIX9pZeo28Wy3ZFWozlbM6Lk7syoel+q5wE0+tAH80H/Va/OC1c7rVfA6bBH7Ox33H5Axs3l6phvdJJ2DgfmqJUTzbjNEzn9rre/qm2vZ1IkOzuU0orX6eDeqXHJ+6qTfVMyk+XQw9sdsnBLWuC6WxKSdMQ1CpW/G/DuPIHNEQZaw7fTcPH1C3k+jZm2duRVR9uLpzo4eh8joz3osXnqNsqX2tsYYNzkPuMKb0ZElURynWOzC103DONKCdaY5dlB5q76+zHNr3VyqJR7x0mAPfYGpB5Ex3opDgvxzUEQybNuDzYEBEsxQJBjGRIxfzg+I0A+XyHuDTo7FJa6RerSe1fVP2LDR0ztr1n3DtcFMjvIBGHsCfWdCJQKE7BghdAtTaS9BGMJ9LlvRxm3i8rGt1uKF6gMreJ0yXozoZtTUMwTRnxRtpaptRe+7lV0+ZPY92UM0hAhbn+rQJRh0mvYKB7CBxKt7CJxVxaYr+iICjiHTCYeocVl2QRsqhOleZUMuL2o25dhLNPj3hshoMFMDT3vkMWLizROPkPEKyS+m2KG2nKxjJAQE1Q1YkZ5iM4ScUmx8G6FTmddOk1rosWSHcKyDObehZ+V0/CqeOVLZjO/zmtVxwNX2VSvAQzLt1qcKpR1okxuSRqQJ7ThvOXOCcYG5xAmvoLAAxstYFlW9LlgVAPf3eQm7+Z560jiqdENQwxJSfCIfNgO76JXBOtO8NrhfiwEP444+u+WTHq4rwnsRwwF3g1CioCj4sEasfCMN5ocoOeBVB6jSmwEF+6LcKkIC9oS/slsQ9X1Q2hmTjXILkrwzTu2laGj7U5MFU33YyGk1uS0dzIXF/uoPJTgRELtodA9HVoecEc8p5dKjkXerUokVocw82SYe8KPfnFlbWy1JvrJ7LAc7NcgZUIN4tnUcXzJhLtbrm5b7Bgc2t01wWH1Y9j0lJLDR/HmDSxE7ggYcMKzztGEXiQ/yld6GS3tmTN28Jp3fD47Q8bDgxoFX/wYp0PXfHUMLmsk6zSjCx/qmUHypzsGLAMhLwYh0bcP0NR3FOjLvx0TnzlB4g/QRBf9mxdPi4BTNFcZk3GMUK3t5gIikr6Unj3OPOS0awEGzU7V+2L/IwM1jOlVRmEBsqGza7+HmRdzOy/EK85WF4aDSXTnrdmDd7xjc64pvOucBRyeXLz1lMzfQfZ2BlEuLhDaFDJW7qGy8guUj5nNgxSE3g+08XmzdT5xyoPjJz/14/kI3+vev4bAhHVsCkPaT2gjL5KT4KJC6Q=="
  },
  {
   "figura": "serpiente",
   "quien": "Novia",
   "pregunta": "¿Dónde me diste el anillo de compromiso?",
-  "oculta": "hWaGtaSHw+OLn9bFwYJJOj4eSu24eV2S+miNNhXMkH1fgmOF/zvmIQ0b+rieP2Wq9+x9ZdNE3Xta49tEmD7r/KJm5Xlh+d2RoPvSJs0wXoL94bdJlP99aEEgBUoRcOiB4KlrHRFiXbBBov0MRcdVJzR7mAGmgbwlSFHGMfpp8x3mLRQlc2yiQC69e+lEKvWU5VB8h1LW3N/OYWwhqOB99lLNWNslZj/o4TIKL1u1O5dvfotUfhyFzF/hl1S8FFDB0aqL7k6Dc2ROazJehjqKaNOT6r4htVxPCe+7ipsoIegwRMLLsHAAmVOZ2GUFxamxmh5wmwNuF7vIyqFJIor5tkiOllrUsNHsCih4/F4gnvGXnk1wpRNMSBRuRuJ/r9FTDhQLthfP8sF4bkZDzwKgOSgfTTMGg5VPQFJOVnq/lGnV6KCKPNaoECPYvl9KMJ4S0oas5XpO9UpYq88rEVl7TQcFh2h7F61JE9joI29UEYp9gOX3o6RPSR9UGJ8X061v3NtLpKwZaW48cixiXtEGbKijVIHfmVh+AnV2718Fw7Z6MNQSJcDET3mrdHsCmmhg6K1WG3Yv7jue9bOhOgPK3ykgS/lKAExsQuV6D3VcqsAu+jLA8tDip1qTvg10GefzZNE6oH2Pf6snQGIfpeF9Ij6ai6dOd0q8j9UxOu5XhRxxKMwy8eRntNzQ0dHp1CoFAFdp1H6MJMkEropiKh1JlSkCLOTRACwnvkgY0yhiQQZX3eDVvGpF0Q1FIsR8zJ75UwTF3EvmuDME/F76qpKl7g0oIfSu/SYV29ykh1eEtx9CVfvHa1r3kBIN9lR7Vz+KGoC9FUcYXrCSoGsc8kP9/tUjpofG91gTXPeUU9KfJ1e1ODFeP7AD2ShaR1bVXuTenT+7imzPyUIsEifv/2c4IEI9OK2x/XDkXRRdFUGNaMXUXKXfTF2MjlvIVWrjv0uumy428ZWGZF6zx13KDp1sVg3pCaPvJub7C/dcDUQhk1VfnnbTdTP+X0n+kNWb8gHqE0JsU/Wks14N2PjvtI5a/bV5LK87iAlOP1jtlB1WR6zYPUpyNhdlQum6yeC3wokPBpGtvHiRfms6gSUVYbW8PVpprAhRun9jXlE163fH5EbHUIoAbp6Ynuipmg=="
+  "oculta": "iEh5hh4xF4LMD1zN++ifk7jRdIXEt8OM0s42IuE8YOy5Jxb7TI1rjqrhIh5JPzPXwuQ4nPJhyGgPG9XVTIS8F9EOOwnNI4vJyR8vXcQAnuM0B6upSEhZLZnVs6hrb11qXbJIeLfHJbtyOoksktczOdrMeNWFFCEoqd97ElUH8okZBpRHbxyG0co/MdzHGhL5bvkv5UPl24Ul7HXpHjN3W2TGuD0TkLMawv5i7Q9u81X7vm7mwrXv8KEVrj7PXVq3mIZHRn3bFm8oaGQKfKzAUUMZgDXgz8z82EIf0W5DQ8CUZ9bC6Co9Pgd6g2tXTxIz+lA+O7/s81rGvJVNrohahe+JQMp+mp32I1lvBeBZ04oxg4goMaLsRl6n7ZxGWUnnQrlnG87dW5H/qUBmPUzruwpehq2lfQXKgnqjd+OFn0Ez59PqpzFafWxj5ZXgAOlkZ03cQyYdl21RXEFUG9FgybpO5PsCbAiYX270b4c0hGzlz29Ba3HcqcRQIN+wfRlVH36UBLJlvzZLpqYJ6Dd/sbF+SdLUWEJUYRxUIJ0pGlhrmiTwySM4Hax33pwitUIm/0SGB61aoPVTWpeSRoH/wBLB0QmTnK+P1/q8YQBrj/A7d6ug0dMYCYnL8iPHdo0+H1cRGBJEYOQiuDZqVvOcPE6WLew8aeiAPqlbO1dzuGrsc63aNlfpCE92KpaLDt0mV53Amzd5/Jh8cxKdTXeeJ+H5GHlDFD1lNnqdXMZ9ieWq6eRGXJYHBB2huS3s9OMUh+mPwvGcjVYK61vDZiYl3IEILR2mBbrcwqZ1vdB5/7pwjfPlQODR9BpHZQoZuqnzxxVv1B7MqrjP6tSAqzsjxV6m8x8cv3Tb9Q0AXJW6tpGrN0BGGEfewMAVi+opmix5MQAjBO7kSCI64PX9pIIQRK24wn3BM0r37Foj9HQaL3nQ60rr0g1Ka6DSzPqqnil3ysunr17X//HG/GEvDxKFiJP/aCZyUg7fyI7AFH0leq0WcL93p6we3wFsIF5rCcOygtHWKjEgHlGv92JNrv2t8Zqy7qUE/CVD3Iq7Vi30NJPcndyjJehsg9a8cbhCBtGJCzD7VBVmP1sin7FGRspo4gkffGZG1iSMSf49fr0ZJbaLBikHyihQ1epMpA=="
  }
 ];
 /*CARTAS>>*/
@@ -929,8 +910,6 @@ const llenar = (i, c) => {
   else $('texto').innerHTML = `<p class="pendiente">Aquí va la carta de Jean.</p>`;
   $('firma').textContent = FIRMA;
   $('carta').scrollTop = 0;
-  document.querySelector(`.esfera[data-i="${i}"]`)?.classList.add('leida');
-  marcarVista(p.figura);
 };
 const leer = () => { limpiar(); velo.classList.add('lee'); $('cerrar').focus({preventScroll:true}); };
 const abrirCarta = c => {
@@ -948,7 +927,7 @@ const intentar = () => {
   if (m === 'cerrado') { sobre.classList.remove('tiembla'); void sobre.offsetWidth; sobre.classList.add('tiembla'); return; }
   if (m !== 'listo') return;
   const p = FAMILIA[actual], i = actual;
-  if (abiertas[i] || !p.cifras) {
+  if (abiertas[i] || (yaContesto(i) && !p.cifras) || (!p.cifras && !p.oculta)) {
     sacarCarta(i).then(c => { if (actual === i) abrirCarta(c); }).catch(() => { $('sobreS').textContent = 'No se pudo abrir. Intenta otra vez.'; });
     return;
   }
@@ -959,35 +938,64 @@ const intentar = () => {
   modo('pregunta'); textoSobre();
   setTimeout(() => $('resp').focus(), 60);
 };
-const cerrar = () => { limpiar(); velo.classList.remove('ver','lee'); actual = -1; $('resp').value = ''; origen?.focus({preventScroll:true}); };
+const cerrar = () => {
+  const leyo = velo.classList.contains('lee') ? actual : -1;
+  limpiar(); velo.classList.remove('ver','lee'); actual = -1; $('resp').value = '';
+  if (leyo >= 0) { marcarLeida(leyo); verAviso(); } else origen?.focus({preventScroll:true});
+};
+// Al leer la carta (cerrarla o tocar su canción) la esfera queda marcada como leída.
+const marcarLeida = i => { const p = FAMILIA[i]; if (p) marcarVista(p.figura); };
+$('texto').addEventListener('click', e => { if (e.target.closest('a') && actual >= 0) marcarLeida(actual); });
+addEventListener('pagehide', () => { if (velo.classList.contains('lee') && actual >= 0) marcarLeida(actual); });
+const verAviso = () => {
+  const n = FAMILIA.filter(p => vistas.includes(p.figura)).length;
+  $('avisoYY').innerHTML = yinYang(true, '#f4efe4');
+  $('avisoN').textContent = n >= FAMILIA.length ? '¡Ya están las cinco! Ya pueden escuchar el audio.' : `Van ${n} de ${FAMILIA.length} cartas leídas.`;
+  $('avisoBtn').textContent = n >= FAMILIA.length ? 'Ir al audio' : 'Volver al árbol';
+  $('avisoV').classList.add('ver'); setTimeout(() => $('avisoBtn').focus({preventScroll:true}), 60);
+};
+const cerrarAviso = () => {
+  $('avisoV').classList.remove('ver');
+  const todas = FAMILIA.every(p => vistas.includes(p.figura));
+  if (todas) $('voz').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' });
+  origen?.focus({preventScroll:true});
+};
+$('avisoBtn').addEventListener('click', cerrarAviso);
+$('avisoV').addEventListener('click', e => { if (e.target === $('avisoV')) cerrarAviso(); });
 
 let probando = false;
 $('pide').addEventListener('submit', async e => {
   e.preventDefault();
   if (probando || actual < 0) return;
-  const p = FAMILIA[actual], resp = norma($('resp').value);
+  const i = actual, p = FAMILIA[i], resp = norma($('resp').value);
   if (!resp) { $('pideMal').textContent = 'Escribe tu respuesta.'; return; }
   if (!window.crypto?.subtle) { $('pideMal').textContent = 'Este navegador no puede abrir la carta. Prueba en otro.'; return; }
-  probando = true; $('pideBtn').textContent = 'Abriendo…'; $('pideMal').textContent = '';
-  let c = null;
-  for (const b of p.cifras) { try { c = await probar(b, resp); break; } catch {} }
-  probando = false; $('pideBtn').textContent = 'Abrir el sobre';
-  if (c) { abiertas[actual] = c; $('resp').value = ''; abrirCarta(c); }
+  probando = true; $('pideMal').textContent = ''; document.activeElement?.blur?.();
+  const c = await pensar(sacarCarta(i, resp).catch(() => null));
+  probando = false;
+  if (actual !== i) return;
+  if (c) { recordarContesto(i); $('resp').value = ''; abrirCarta(c); }
   else {
+    modo('pregunta');
     const f = $('pide'); f.classList.remove('mal'); void f.offsetWidth; f.classList.add('mal');
     $('pideMal').textContent = 'Esa no es. Intenta otra vez.';
     $('resp').select();
   }
 });
 
-/* ===== Las cinco llaves y la pantalla de espera =====
-   Las llaves son de adorno: cualquier texto las acepta. Las cartas van guardadas
-   con CLAVE_PAGINA (oculta, que no se lea a simple vista) o con su respuesta (cifras). */
-const LLAVE_GUARDADA = 'arbolito-llaves-v1';
+/* ===== Cartas guardadas y pantalla de espera =====
+   Con CLAVE_PAGINA (oculta): cualquier respuesta abre; solo evita que se lean a simple vista.
+   Con cifras: solo abre la respuesta correcta. */
 const ESTADOS = ['Analizando datos...', 'Desencriptando frases...', 'Extrayendo recuerdos del pasado...'];
-let llavesPrevia = false;
-const llavesUsadas = () => { if (previa()) return llavesPrevia; try { return localStorage.getItem(LLAVE_GUARDADA) === '1'; } catch { return llavesPrevia; } };
-const guardarLlaves = () => { llavesPrevia = true; if (!previa()) try { localStorage.setItem(LLAVE_GUARDADA, '1'); } catch {} };
+const CLAVE_CONTESTO = 'arbolito-contesto-v1';
+let contestoPrevia = [];
+const leerContesto = () => { if (previa()) return contestoPrevia; try { return JSON.parse(localStorage.getItem(CLAVE_CONTESTO)) || []; } catch { return contestoPrevia; } };
+const yaContesto = i => leerContesto().includes(FAMILIA[i].figura);
+const recordarContesto = i => {
+  const f = FAMILIA[i].figura; if (!contestoPrevia.includes(f)) contestoPrevia.push(f);
+  if (previa()) return;
+  try { const l = leerContesto(); if (!l.includes(f)) { l.push(f); localStorage.setItem(CLAVE_CONTESTO, JSON.stringify(l)); } } catch {}
+};
 const abiertas = {}; // índice -> {saludo, carta, llave}
 let llavePagina = null;
 const abrirOculta = async blob => {
@@ -995,7 +1003,6 @@ const abrirOculta = async blob => {
   const u = deB64(blob);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, llavePagina, u.slice(12))));
 };
-// Lee la carta i según cómo venga guardada; con cifras usa la respuesta escrita (si no abre, queda para su sobre).
 const sacarCarta = async (i, resp) => {
   const p = FAMILIA[i];
   if (abiertas[i]) return abiertas[i];
@@ -1010,70 +1017,29 @@ const miniAparte = (fig, suf) => {
   for (const id of ids) svg = svg.split(`id="${id}"`).join(`id="${id}-${suf}"`).split(`#${id})`).join(`#${id}-${suf})`).split(`"#${id}"`).join(`"#${id}-${suf}"`);
   return svg;
 };
-const pintarLlaves = () => {
-  $('llavesLista').innerHTML = FAMILIA.map((p, i) => `
-    <div class="llave" style="--n:${i}">
-      <span class="llave-m">${miniAparte(p.figura, 'll' + i)}</span>
-      <div class="llave-c">
-        <label for="llave${i}"><span class="llave-q">${esc(p.quien || '')}</span><span class="llave-p">${esc(p.pregunta || '')}</span></label>
-        <input id="llave${i}" data-i="${i}" type="text" placeholder="Tu respuesta" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="${i < FAMILIA.length - 1 ? 'next' : 'done'}">
-      </div>
-    </div>`).join('');
-};
-pintarLlaves();
-$('llavesLista').addEventListener('input', e => { const x = e.target.closest('input'); if (x) x.closest('.llave').classList.toggle('puesta', !!x.value.trim()); $('llavesMal').textContent = ''; });
-$('llavesLista').addEventListener('keydown', e => {
-  const x = e.target.closest('input'); if (!x || e.key !== 'Enter') return;
-  const sig = $('llave' + (+x.dataset.i + 1)); if (sig) { e.preventDefault(); sig.focus(); }
-});
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const pintarOrbita = () => {
   const n = FAMILIA.length;
   const figs = FAMILIA.map((p, i) => `<span class="p-fig" style="--a:${(360 / n) * i}deg;--n:${i}"><i>${miniAparte(p.figura, 'po' + i)}</i></span>`).join('');
-  const chispas = Array.from({ length: 16 }, (_, k) => `<span class="p-chispa" style="--a:${Math.round(Math.random() * 360)}deg;--r:${(110 + Math.random() * 90).toFixed(0)}%;--t:${(Math.random() * 3.2).toFixed(2)}s"></span>`).join('');
+  const chispas = Array.from({ length: 16 }, () => `<span class="p-chispa" style="--a:${Math.round(Math.random() * 360)}deg;--r:${(110 + Math.random() * 90).toFixed(0)}%;--t:${(Math.random() * 3.2).toFixed(2)}s"></span>`).join('');
   $('pOrbita').innerHTML = `<span class="p-aro"></span><span class="p-aro dos"></span><span class="p-aro tres"></span>${chispas}<div class="p-giro">${figs}</div>
     <span class="p-estrella"><svg viewBox="0 0 100 100"><path fill="#f4c45a" d="M50 6l12.4 28.6L93 37.6 70 58.3 76.6 89 50 73.4 23.4 89 30 58.3 7 37.6l30.6-3z"/><path fill="#fff3c4" opacity=".7" d="M50 20l7 16 17 2-13 11.5 3.8 17L50 58l-14.8 8.5 3.8-17L26 38l17-2z"/></svg></span>`;
 };
-let leyendo = false;
-$('llaves').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (leyendo) return;
-  const resp = FAMILIA.map((_, i) => $('llave' + i).value);
-  if (!resp.some(r => r.trim())) {
-    const f = $('llaves'); f.classList.remove('mal'); void f.offsetWidth; f.classList.add('mal');
-    $('llavesMal').textContent = 'Escribe al menos una respuesta.';
-    $('llave0').focus(); return;
-  }
-  if (!window.crypto?.subtle) { $('llavesMal').textContent = 'Este navegador no puede abrir los sobres. Prueba en otro.'; return; }
-  leyendo = true; document.activeElement?.blur?.();
+// Muestra la pantalla de espera con los tres estados y devuelve lo que dé la promesa.
+const pensar = async promesa => {
   const pantalla = $('pensando'), estado = $('pEstado'), barra = $('pBarra');
   pintarOrbita(); estado.textContent = ESTADOS[0]; barra.style.width = '4%';
   pantalla.hidden = false; pantalla.classList.remove('sale'); pantalla.classList.add('entra');
-  const lectura = Promise.all(FAMILIA.map((_, i) => sacarCarta(i, norma(resp[i])).catch(() => null)));
-  const paso = quieto ? 900 : 2700;
+  const paso = quieto ? 800 : 2200;
   for (let k = 0; k < ESTADOS.length; k++) {
-    if (k) { estado.classList.add('va'); await espera(500); estado.textContent = ESTADOS[k]; estado.classList.remove('va'); }
+    if (k) { estado.classList.add('va'); await espera(450); estado.textContent = ESTADOS[k]; estado.classList.remove('va'); }
     barra.style.width = Math.round(((k + 1) / ESTADOS.length) * 100) + '%';
     await espera(paso);
   }
-  await lectura;
-  guardarLlaves();
-  FAMILIA.forEach((_, i) => { $('llave' + i).value = ''; });
-  tic();
-  const arbol = $('arbol');
-  arbol.classList.remove('despierta'); void arbol.offsetWidth; arbol.classList.add('despierta');
-  setTimeout(() => arbol.classList.remove('despierta'), 3200);
-  arbol.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' });
+  const r = await promesa;
   pantalla.classList.add('sale');
-  await espera(900);
-  pantalla.hidden = true; pantalla.classList.remove('sale', 'entra');
-  leyendo = false;
-});
-document.querySelectorAll('.esfera').forEach((b, k) => b.style.setProperty('--k', k));
-const llamarLlaves = () => {
-  const f = $('llaves'); f.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
-  f.classList.remove('llama'); void f.offsetWidth; f.classList.add('llama');
-  setTimeout(() => $('llave0').focus({ preventScroll: true }), 500);
+  setTimeout(() => { pantalla.hidden = true; pantalla.classList.remove('sale', 'entra'); }, 900);
+  return r;
 };
 
 let ultimo = '';
@@ -1081,10 +1047,6 @@ const tic = () => {
   const ms = meta - Date.now();
   $('vp').hidden = !previa();
   $('arbol').classList.toggle('cerrado', !abierto());
-  const faltanLlaves = abierto() && !llavesUsadas();
-  $('llaves').hidden = !faltanLlaves;
-  $('arbol').classList.toggle('dormido', faltanLlaves);
-  $('cuenta').hidden = faltanLlaves;
   textoSobre();
   if (abierto() && previa()) { $('cuenta').classList.add('listo'); $('cuentaT').textContent = '¡Ya pueden abrir sus sobres!'; $('reloj').innerHTML = ''; ultimo = ''; return; }
   if (ms <= 0) {
@@ -1105,7 +1067,7 @@ addEventListener('hashchange', tic);
 let toquesEstrella = [];
 $('arbol').addEventListener('click', e => {
   const b = e.target.closest('.esfera');
-  if (b) { if (abierto() && !llavesUsadas()) return llamarLlaves(); origen = b; verSobre(+b.dataset.i); return; }
+  if (b) { origen = b; verSobre(+b.dataset.i); return; }
   if (!e.target.closest('.estrella, .rayos')) return;
   const ahora = Date.now(); toquesEstrella = toquesEstrella.filter(t => ahora - t < 3000).concat(ahora);
   if (toquesEstrella.length >= 5) {
@@ -1136,6 +1098,7 @@ const LETRA = [
   [12, 'Toca una frase para saltar a ella.'],
   [16, 'Feliz Navidad.'],
 ];
+const yinYangGrande = () => `<svg viewBox="0 0 100 100"><g class="yy-gira"><circle cx="50" cy="50" r="49.7" fill="#f4efe4"/><path d="M50 .3 A49.7 49.7 0 0 1 50 99.7 A24.85 24.85 0 0 1 50 50 A24.85 24.85 0 0 0 50 .3 Z" fill="#0b0b0c"/><circle cx="50" cy="25.15" r="5" fill="#f4efe4"/><circle cx="50" cy="74.85" r="5" fill="#0b0b0c"/><circle cx="50" cy="50" r="49.7" fill="none" stroke="#f4efe4" stroke-width=".25"/></g></svg>`;
 const yinYang = (gira, borde = '#111') => `<svg viewBox="0 0 100 100"><g class="${gira ? 'yy-gira' : ''}"><circle cx="50" cy="50" r="48" fill="#f4efe4" stroke="${borde}" stroke-width="3"/><path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#111"/><circle cx="50" cy="26" r="7" fill="#f4efe4"/><circle cx="50" cy="74" r="7" fill="#111"/></g></svg>`;
 const CLAVE_VISTAS = 'arbolito-vistas-v1';
 const leerVistas = () => { try { return JSON.parse(localStorage.getItem(CLAVE_VISTAS)) || []; } catch { return []; } };
@@ -1174,12 +1137,16 @@ const consultar = async () => {
 const pintarVoz = () => {
   const faltan = FAMILIA.filter(p => !vistas.includes(p.figura));
   const libre = previa() || faltan.length === 0;
-  $('vozYY').innerHTML = yinYang(libre);
+  if (!$('vozYY').firstChild) $('vozYY').innerHTML = yinYangGrande();
+  $('voz').classList.toggle('libre', libre);
+  document.querySelectorAll('.esfera').forEach(b => b.classList.toggle('leida', vistas.includes(FAMILIA[+b.dataset.i]?.figura)));
+  const n = FAMILIA.length - faltan.length;
+  $('vozCuenta').textContent = libre && !faltan.length ? '' : `Van ${n} de ${FAMILIA.length}` + (faltan.length ? ` · Faltan: ${faltan.map(p => DESC[p.figura]).join(', ')}` : '');
   $('vozFaltan').innerHTML = FAMILIA.map(p => `<span class="${vistas.includes(p.figura) ? 'si' : 'no'}" title="${esc(DESC[p.figura] || '')}">${mini(p.figura)}</span>`).join('');
   $('vozTxt').textContent = libre
     ? (previa() && faltan.length ? 'Vista previa: el mensaje se abre antes de tiempo.' : '¡Ya todos abrieron su carta! Ya pueden escuchar el mensaje.')
-    : (faltan.length === FAMILIA.length ? (enLinea ? 'Se desbloquea cuando los cinco hayan abierto su carta, cada quien en su celular.' : 'Se desbloquea cuando las cinco cartas se hayan abierto. Ábranlas todas en este mismo celular.')
-       : `Falta${faltan.length === 1 ? '' : 'n'} ${faltan.length} carta${faltan.length === 1 ? '' : 's'} por abrir: ${faltan.map(p => DESC[p.figura]).join(', ')}.`);
+    : (enLinea === false ? 'Se abre cuando las cinco cartas estén leídas. Sin conexión, solo cuenta lo leído en este celular.'
+       : 'Se abre cuando las cinco cartas estén leídas, cada quien en su celular. Si ya leíste la tuya, avísale a quien falte.');
   $('vozBtn').hidden = !libre;
 };
 
