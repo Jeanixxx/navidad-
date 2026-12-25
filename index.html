@@ -164,17 +164,18 @@ footer{text-shadow:0 2px 8px rgba(0,0,0,.8);margin-top:auto;padding-top:18px;fon
 .carta[data-t=aurora] .abajo{margin:6px -24px 0}
 .carta[data-t=aurora] .cerrar{background:rgba(255,255,255,.2);color:#fff}
 /* Mensaje de voz: yin-yang enorme que no cabe, minimalista, siempre girando */
-.voz{position:relative;z-index:1;align-self:stretch;margin:34px -16px 0;padding:0 20px 34px;overflow:hidden;color:#f4efe4;text-align:center;background:linear-gradient(rgba(11,11,12,0),#0b0b0c 46%)}
-.voz-yy{position:relative;left:50%;width:min(160vw,980px);aspect-ratio:1;translate:-50% 0;margin-bottom:max(-45vw,-275px);-webkit-mask-image:linear-gradient(#000 36%,transparent 70%);mask-image:linear-gradient(#000 36%,transparent 70%);pointer-events:none}
+.voz{position:relative;z-index:1;align-self:stretch;margin:10px -16px 0;padding:0 20px 34px;overflow:hidden;color:#f4efe4;text-align:center;background:linear-gradient(rgba(11,11,12,0),#0b0b0c 46%)}
+.voz-yy{position:relative;left:50%;width:min(160vw,980px);aspect-ratio:1;translate:-50% 0;margin-bottom:max(-122vw,-750px);-webkit-mask-image:linear-gradient(#000 50%,transparent 88%);mask-image:linear-gradient(#000 50%,transparent 88%);pointer-events:none}
 .voz-yy svg{width:100%;height:100%;display:block}
 .voz-yy .yy-gira{animation-duration:46s}
 .voz.libre .voz-yy .yy-gira{animation-duration:14s}
 .voz-c{position:relative;max-width:26em;margin:0 auto}
+.voz-k,.voz h3,.voz #vozTxt{mix-blend-mode:difference}
 .voz-k{margin:0 0 6px;font:700 12px/1 Jost,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#a9a294}
 .voz h3{margin:0;font:600 clamp(26px,7vw,34px)/1.15 'Shippori Mincho',serif;color:#f4efe4}
 .voz p{margin:10px auto 0;font-size:15px;line-height:1.5;color:#d8d2c4}
 .voz-faltan{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
-.voz-faltan span{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(244,239,228,.18)}
+.voz-faltan span{position:relative;width:46px;height:46px;border-radius:50%;background:#16161a;box-shadow:inset 0 0 0 1px rgba(244,239,228,.18)}
 .voz-faltan span svg{width:100%;height:100%}
 .voz-faltan .no svg{filter:grayscale(1) brightness(.5);opacity:.55}
 .voz-faltan .si{box-shadow:inset 0 0 0 1.5px #f4efe4}
@@ -191,7 +192,7 @@ footer{text-shadow:0 2px 8px rgba(0,0,0,.8);margin-top:auto;padding-top:18px;fon
 .aviso-c p{margin:0;font:600 20px/1.35 'Shippori Mincho',serif}
 .aviso-c small{display:block;margin:12px 0 18px;font:600 14px/1.4 Jost,sans-serif;color:#a9a294}
 .aviso-c .sig{background:#d9372b}
-.yy-gira{.yy-gira{transform-origin:50px 50px;animation:gira 18s linear infinite}
+.yy-gira{transform-origin:50px 50px;animation:gira 18s linear infinite}
 
 .repro{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;color:#f4efe4;background:radial-gradient(ellipse at 50% 120%,#3a0f0c,transparent 60%),#0b0b0c;overflow:hidden}
 .repro.ver{display:flex;animation:aparece .35s ease}
@@ -373,37 +374,37 @@ const TEMA = 'arbolito-a7c04e4ae900176eb5afc98db5a048';
 
 /*<<CARTAS*/
 const ITER = 150000;
-const CLAVE_PAGINA = "fP3+ymD4ejDwbyFy87ydGlUGingGF1F6GDfNlP4awOM=";
+const CLAVE_PAGINA = "64VqJWXanYKby90sj7IbdMWvpaIbiR+g79kvPWluiyo=";
 const FAMILIA = [
  {
   "figura": "aurora",
   "quien": "Mamá",
   "pregunta": "¿Cómo pasábamos el tiempo mientras yo aprendía a leer y tú cosías?",
-  "oculta": "kCdsrAp29afqtoFWc1RM21EE7EswEOsB+VdeG/ZL+PJ8k3XpEcgQOgcaxTtLURq96IRSb8z94o04tCHs4Ty04hL4pHNLiB917zg46QdtHDsDSoZV+ogOqlJW/nj6Rl5c4ygos9KgIbhuXPhfrgZYAjSKGxMVezKrhACuGXFBmeX5mu8BWviY3bz6Yzvc+Mn8YE6tEtFretTjt3aYX/2g0hZMD/ttf/d0NzTWbumzc78E8VILLksOB2wENlxR7XRYVhwSCu+q5BLpBUhSPWCcxXmH+Ld5ontuh0p468+Jq6bagbufuDFblW4tsMZVyQ4jwL1mx8WQ7nR9DGPK8xbq2jm2Mpp0b8GQ4CT28WQ+ORRDEo8ppPJphYihxzm3rDFnbLdPWXfRpVPKpuPaseXagpvyyTobXV0PSexYhGAMfQiUvzk359namvPuJuTiMbqAzB6KKLyz7fHhiw2bmCPR5BT9D7nHkcDhDQuqt8oqJ+dbVC9Y3OI4tqDOKCrLGjVcV2bEG+yDMr9+FMKa0B5+VFEnwVtr+sh78X4YURe4PqDT5CBf/0IaTrJUc2i+WnYd0P/2HjEC8nEhyXTX6IeG3h7J48xduUK7bS06F/4mEO/uOm+IZrPMCLzzd7raytXb3OwFZWjjyomKNarlDB/DoCE9x10ZdFNUW0p0ROpyu5tFZCsF0OnZNlb8hq7At188+T3UdWYqZm62rpUictpYlVVdaeXaus90TrwQZVtICa4e0i2p242LcT1LZSpkcpT/RzbKarB67JkmUExxumxBsIHqxfqMI7opGaHELJxZ7f6W/FQ6HfyBpLKUxJIhKnIaFno1yse4Mxo9opu8fGnWmc6b3gZYtiiVDQRxExcCmn5MG06MCE0cveUmP97v5IJ1Xmt1Ra0s8UJlorV2oWgZCzv6TtthKS9TztLIUfj62IyQI8Pt+eRIDGMELAefbAKt0lcQA4TBjbHnquYNJVR3+hu2/1U9vD6mXNAXzwkPg0m+dOYncj1dBIorDeEwo7FbBaCdfrhftC2tlVrmJJ39iKrThB6GrLWic3cIFZQSTvRXEj5B/cDoDRVSijrbcvt+vKHP3YQDeaQBTB4ePN4anvQ7WW4Dzqi3aGRhM1nRLtBjuJs28FZ0hBZ6gvCd1HEwjUoIPjaPdBoXABIm0ondNsAq1SzWy3lIy3fZXNFTa3jcfyrGv+HhRHtEIjjzUZA+WkQP30W1wS4O5qy7XpUb0rC0abwHMzvK"
+  "oculta": "QJ60lf4YOCDS9X9fm9/D1HN6moS2r6XTmxcg5rGsaiM9vomrapggWKhLohoNKoeTel4ZcWA0XavUz8IpHHMLs9ONSe/Pehp3NjDgUd7iTujNS8JRP5YREevOkzPEWVNpEn9yvxKRF6SC0Cr2VneNsY31wQQjCvchJlFElta+P+zaU9PRGbiqSVrTeFIWkiwBS4uhZkYhfDB9Zlk73zrSF1lmZ0n2OrPX8bEuI1qLr/Og2a+JhC5yon6N6MP8s/YHxUPB1l9wYYPcvPIFOEiQ3aC7NcurBZojqgBc2rMjCyxfVwl6ndiFjeYKM0jfzH+qBFg1mJ2p7AmlVjyaTIYm6A+uzLRmxBd9iVJ9WG37R0aC1IrNByGa9zdTP+5zYnNDoSV8p0/6ixsalNirQ/0n6QSeobeqKpd7K4aIX1iiPDzT0AlUSnvwXKsHCII+y8F677koe4rF6hly9EFZ3OQHGZHzGmqs6dpSuosLOqafS14AnXgc4mRyWJLtzClIXAR/LdL8jGHCBUBhAWTD8wzLaz7KiHxlmMeuNk1w8tE8sYofa032jD6QcPOupfTNh5G+0Vw6lMgGPV6rCptfZoJX6HtkHsRP8YuQ/yfH82UwCES7421ewNBwxlQeapTnK3CVPRtrOjiYntdxnKZkFqFXUXjQ2Q1Q2Z04pBiMKg4t1Fimx/ikwOFb74rZp33mCZVquXc0/uqdBew8DqpwQOcx5xn2DgshCq7MSh4oQ4p2qhinDHSHCeVyLo6JNQXFU6FuDrgz/JgElJHTJGIWRilgeY31sNdU2jpsjcXVv4COpP8Xxvy8tZFfCs9mBLhx0XXniEr9Ki6UcZHwbpKVTsa/8QjovkLXUo1tjKmvH0HcXmM2T8eP3ZwPYEHTe559EQgEI6dXHH2HHcfNE5IdShoxqDhyiFuaVYOFA1fNYLXVcHvvbUsKlUW7NdwqZeJV3DgR4FwjC/gn20O6Ho8s2H/fue4K5AMJP4QxclNyH6/m2fCibtxayLf/PgyTq2C3ubyTxSjSxBcBKaxkZSZSE4fEPceJGIvIjF4oVuGjaXu9JNir/WtoL2dJP20/+ISx654bFnpyJoMhNu+W242CEqJLK5ayoIAEKX303WTH08W5SZO/Gyexisw/iCx34mG4E3C0f2xU1PC5PDraSkXqD2zXc+MbvzPtOtpgFZhlAxKRABB/pXg4YhUnd+79vW4GOVzu6lQdqkU0Io+/y75Vp4k2ajpjntLSCmaP"
  },
  {
   "figura": "casco",
   "quien": "Papá",
   "pregunta": "¿Cómo cruzamos el río durante nuestro viaje a Hostoacán?",
-  "oculta": "Kb5fPuiewpauOJmmcE7szUP+qGfHoEfKTfK0yrxGujEjVBG4ZLIIit5llIH9n9mlwGpplF5f0HIHvVr+yp1e+QP9h44oOEb7USXaz/77SYQRGmQOC7Be2ZIkSCADNSZcJZfkW+HwlBCJPZGPY0VIaJItWq67blWGE028sBtL66mBim8rugnKP2Ck10WaP1jUWvGG29tlEsuyKHiUo6qzlhHbkCy8RM87mgIeBTeq23pj3ufmW/pokV4OPJizXk4adXK4PO9CCXkFUVgLotL0B+QXlM/xxjj9/fWufA0Jz9BXsb75Z4heN+7P0dd2c8W/xLr4/DZGIyx4CuXZqWmRYEMt9mbuybGPrzE+LFxzPUis3mBzkhspeM0z7C0ozq3YNssDKKUMn74gKLG1DPkUIjvyigbYTMoPBGWOdEGegVoXzT+9M2gaFqoIpg6UBLFgUjLKMzbuwjuOLdeSF1aAgCtKPw3RS6Vy2CzHKmBf5O8MjcEs3bpnpi6NVpY7BneMIstEEMFa7xnuDYrbIEr4K63A4GRbL6tRVrhSjJ+g13NDjbNatMzuc6T8OzXNkRNHB9/L5LmLw4W2BGHCxtxEbtc9UeTddVapD+2zQ9rv2pTeknr5Nfdo234qWkKzmr8ky+DC63x/R3STl91m7V2bXTbD56zeyxGKuWarA8CQQ1cFGJEPr0Oke4nwKqYNlF8e1sL2doky4760c2l9ShVG1ORc2MBcQjQQ+9kNgKgVCyE="
+  "oculta": "8GcuQ7Hcj23Ga0sLkmmWMrqZExz5DHEL9ptVxTQl98lRqFVwi2jzxN/OHKfvVfm+xYcThcycKhLxurf52wKarghDu+OrH91rEesTbTMu9GbJT5V8lnD1lbPankadimShrbHU4W4imbXw9wlBIrliIT+CSEZviY+LNFdoU8dtLIjEUZ/SD9ZkeufmFq/gn3KD+iqTfKf8JUKHuzb9a6z2QFa9EreoiGvGX4uM1u+t2eppP/rap1/SCYS0ZfxeLyW9fMGzsAnpY1Lf0iPf1O/OFkMJsMM1tYkXCATdBA0/ojauDlWbl9o821/30FDdD9EgSbmV4NV13VZilrC6wJAdPYZnbckxfnMkqMDgZHxsqOILdzO2dQe1slmWTDuoGqCN+LlijvtikrJBu5Ics6fasUf3+JLAC9ybA35egJzNOH1h7LKu6SBQq3onPXh/j4/c6jBWO4JoQ1Ce6kx/gARvatBd/3G4px5BqOKLlpZoILmn/UkTQuIhzq21TCCr8kXtvmSQ6RYIS33mq16WtEZnTBKEuUuWkXWmVd3hpao+3bQOQiGHkOXdFPKCxyVi88LJVKHbVPT/0Qrf3/TzYi+cLyvAmV9F0DYlwOGL8dWg+1HZbWidDX9qwaLPfhR59y5VjiZiYZE7uAcXi1Pc6dpGSFdZe+rwfcUIl1b7dxXxK6rR9MOFWCTHNNLBJ10fLWgqw8/gfdiXVPJCVYbmyTRAoo0MFe3M6ph0sN+GyQBUqCI="
  },
  {
   "figura": "guantes",
   "quien": "Hermano (19)",
   "pregunta": "¿Cuál era el juego de disparos que jugábamos en casa de la tía Lupita?",
-  "oculta": "N2d64fXevJd/TCPtAaRf3IR6u4XZY/fjXkSu9ZHC8gPfOag3gMhCQ2p8dtQxr2xyQEHlRTydQIqIjvF5Kptgt5FyMZ5rMGiQxwQlUdmFrwhCSoNIp6WymYzIZuiEAGIluMMCiFRG6jqE+94TfqZTxgYgMcDBBvMKkwtLell2XlIsyxjieMJxuuSU+hU3mzMN2POxXyx5JlTqVNzx0aHSU1Yo3cK7khIh0shD8+sLQdeZDg7PW8Cg3zTsvpKUTASvgzUw61hKP+A9WRByXv7g2i34MLF14lv+w/m7CY6gLeHHd7uZfOcMgybP3llM6IJPThCPsZnuirfS2rVmS2ovLotDEotbUU8fw6W3pSxztOZMzdCWmKueqXrIyxexw/eYogI0Sg5L2WZ0SCPned/zL4o6pnbe1OxJ5KHgvTai+0k1arteSLAMXv0CfI0xdf3QG82jl0VF3zovTrSGfUiJzuKlUlWDl2N8Z3p+0DJMNHSKlEUCBlkQnnHMcuvSof9Nk2eriTqUH8J320Lpp64WjBr7T9Ie7UX24w3iUzIV9C2qHRM38WCAYEE/1VvoSO3xspV1OD3CrGJnbdxEELIWVy1csndgviXqQOY4JtlEe6YTzx7djtiXfqMVvERQjTVVRpZF1eE180bJimh2eW1J7VvdifZKY83oTnLOFgMiNkyNfXaIeMYs1EGxmaKC++Kl2U4TUsV/b+R6OqFMHhrsTzZQYr9Gb5AF+yLxpPZXcWQxYaVa2JS2E+l0Sdx+pFwZFQmOIwVAzys3r9/V6n78GRiyyDdF8Cxc6AJ42Fg+RTqwm4b2jZHUj0Hozs8y1XnChoc7N4U2o++w6zOKvL15tSZtnpRHm9czKEg/c3L9RUe3+0msTx29tJQl4eaQNOk+IKCehBv24aitbIqZwxu93jSHYLk++RS1SPFlydx4rgbnAtkNAiOQqZTcrYW9K9HJKRMIuCG0L2T0/1ZWOZgOeRJi/FJp0VyWwcxY9yehvX2xlAgV/OI2+oab34X87FilWyJr63X1TqCO4JQ3Yj02JUsDzPjqAg8Y1DncM+lQ2iuLQ4Q/0V8Wgc90G7ungPnNtBBO/sYLNZlh9RsgP2NeT/dXGbOKH/BOEGEKCV4xsgsPIa28FkRz6tJgurABd2IH+OmundcVFf2Zzg95/ST5YF3QGeL6v0FwdlFe+iISWrA6pS9aZ687dx9nE8C2t0DSgKF6ShExLxs4oxKb3lnvKAV2+emxZnz0dRAw13u5NV5Dvc6TOPmWKFXyvZGGvf3p29AXFrXj/pa1br9Er2WKYI00iftUjjjUZwavHpbNdXzb/lLYg0/OVv4tTIBd9BGcxzi3XuUX/V2nIdKUub/C/v5bkyJiq8kydojlKURU7d5RN3J81MVbRHeDzkRnxzzfPyWnNbsGAkZts5SvhFnU3tWdljNpDOBzBYiKuYCPVQqqaosWhGUoXm1wPOjRfYL45aAObfrlRep1jewNGevdYfz5EK/SpmQDvRCjRnYxqAQAnFKA4LQjJMQyhcvElJh0OXqxqN/J6rsnCVyGS4oQe0RgQyGDjlXgAzCMoz9K+uN4yhpy2et38dYv6xD/ANr4aNZj5/KXA5N2wONMlO/jzCtHLrWgXhnhwTDiwlCu5MXgs5vkZBr4gxCtSlBFNjpt9rOhQzTF3OZvG1IAH1ysk4Y43gbXBka9QuqNi6CaEMMt6xRdKoov07TxZMjAcSmOMPFJpOnEuPgJYc+/Ywk0MzGYE7rckozZcs9scdrMaszcJw=="
+  "oculta": "BNXJzyuWic7LffuclKVZwMbAWKVu4iP1WTh7aCrWumkgk3XaqgdazsHVTzrh07ELSUaAQTrc9YobOLtAYiyUm1wk3/Rnz2G2F9NtMkUHO0LyhpOMB4RVHSoRd6159JmNDSe7NURG1JQU67itk3rHLvPGRiFg34NmknG1dMrFR+wnFUAjNT3uBIvwa7Gm8B4Dl6lL93A+ozIZqKO/Gws/Jk8eIzohpy94reMy3WSG7qDXIB8ki204e4e99rIaHBmM4A3Rnuo5RGKA+WXtl+B1XkLmaKwE7FGhNJ943sTkZ4u5sxgdB7VkrJlB5hujthl6BxrQGU0fvoJkyaz7gmU9gL4j/cRc23TmVLCbBBzvY0e3Q9TTVi+GYiY5EjiUT35CnLNeap+sa1oE0n9fb32FCDTeIMepskZgY1Vklmy/l9T2k4B3HtKnRM2w3qh8SsCau0IN79gr5zmKZBFb5OHFvCuhzUQtZSvYz2VlIeZwV7o7TgLN96+wgT5QWW1DjXeIO3XIvu0dVTLkdqFL/MTQ16ktxvdqXQjuWDPTSJtDw/KgGZN4d4lxApW1SSSNTwHHw4V6bIqti7PKLyufydhcUZK/gWIecIu/rvUH8U+PV37n0k/SfhcZFY/zNhuTiV29mbQLyOdboP9JHQcpcELNa7Aas2LwSA63L37/4xp6bealCyR61T6F59zE0HuliREMCbk9HtjwZnd2bOVE6oXg0PK+MtRCtPQ4PwSOku/x4yeX1Exai4HXzrdiEGq5fK0dVdmT0F0v+KiaDQT69F0GKGs3DvH3e297qZX7lBXJqwJe6/6quKl6s6borDYjTaKN5WupWSSYi6w58cNJ8EmOLCKRNcyU/9k83nEu9MzcYE/JSccWYFu+54/thXjhmi74X1JqJI7D/tQnyPeDnr3aDYqRMlDZPAbUy2x5NrDvUf1K7zMpYys5T32Pj7dAziC30vVWn1BMA+om76cbwJZq66ci8BT3HKRWb+gkTby20KdYJ0kXtoVaPmtkqyFbXHfIjKy0hsTPk3itsc+ThbLzmC7SsD7mglzHY6EsvyMk5ZlTQlyca2r3iwSqo5R8OZ9WozqsXIxcnxw//E24CYUSiM1Gl67fKZ24ldksMZYGFGlH63j9u71aIjVouSU4C/1Y9YJQMRruTWwksRVGhQF184Xl664PQDlorHspVdepDZATgkCcpySSPqMdx/6SByKk5XFzVgktCUPLRWEKue67inij/Cp0KOVthh+30N8ocrF3IXPZvyGxawiWxa7e8uE91+UDXclSjLkNYihYUSVXyjk77PMIpb+NOjz8ID/ya54gtQsA6IgGDpVXqwtHihBn7HzFLlKfNDxyTJybCiztg+//PI2Qft1RJEF1op3s+ycgbzremyhTYfAuTVTZkMmJhM/r5izsrI7UZWbWjkG6F2ZxUaW3N2at7yo5xINo9ABL6C1SOKc6Z6STyYvSd8ZuVrb3g7dlXSU/yNtdEMhOJGIRAo5FeCpXmfFjS5IHy4bmSMVKw944BnKugnO7wz3BHzrP1uafGehk85rqlHu7yN/YX3Kwtx9Izzw4YL+FLH6jdyHkQBpXSbuw4yhM1CkEK44gm/z17RgTTQKUNsIp1+JeqwXDLh4F18U+UPyAL/HYi9AJjJO9AT0V7CpPbreHy0pcRFJXn9vgmr5KZF2218E954LEpYDgaYluAdMv/7nnF2zk4GsUQYdkQhV9EokNfcw3LDutyUSng5FDlPQeYhz9vgZBqWUgw5bGgctwf0iNlw=="
  },
  {
   "figura": "clave",
   "quien": "Hermana (11)",
   "pregunta": "¿A qué juego siempre jugamos juntos en Roblox?",
-  "oculta": "UanBfBmH9gMMnPxlzix9ySt0UdYr7x3SGKHhECOvPTY+QVVnDp3YuVJp74sTfrVkB4StG4PMxSYRgNuk8t2MWdTJxzXXErV1kzKh0evju3/k8jDkg9A7g2WluLfP0FFOFngLOE5PcSz24ErqlMLF9Xl6X5SJA7WMPaHGnI0VldZijqaQ8gUsNJfUknx07Ds1MN8rwH5Tr82RdZmwrSyjjdzWKStk2fKyN4VY39kQuwxIivuKcHinvYlMYCxcKuRtP0lF6e/+3svgw9WyDPfyrlyqvUP5wYwW9Hrzu+g1qrWLON3F/S7V+wG8ha8dT1gCiVO1+X/4Y1WkYiWc8jD+fPw6+EFCFAwD36KIFOMJT3aVslfJwe8Y63h2XYFB3pPTIQICklWCIO1r1kOu3H6rqYYbXxZdbj4cw4Uir/JstwWaW7epnzGxhJEzRuI8+aw728vWYt94Q1yQ8jHxsueXfwJpIGK+zIX9pZeo28Wy3ZFWozlbM6Lk7syoel+q5wE0+tAH80H/Va/OC1c7rVfA6bBH7Ox33H5Axs3l6phvdJJ2DgfmqJUTzbjNEzn9rre/qm2vZ1IkOzuU0orX6eDeqXHJ+6qTfVMyk+XQw9sdsnBLWuC6WxKSdMQ1CpW/G/DuPIHNEQZaw7fTcPH1C3k+jZm2duRVR9uLpzo4eh8joz3osXnqNsqX2tsYYNzkPuMKb0ZElURynWOzC103DONKCdaY5dlB5q76+zHNr3VyqJR7x0mAPfYGpB5Ex3opDgvxzUEQybNuDzYEBEsxQJBjGRIxfzg+I0A+XyHuDTo7FJa6RerSe1fVP2LDR0ztr1n3DtcFMjvIBGHsCfWdCJQKE7BghdAtTaS9BGMJ9LlvRxm3i8rGt1uKF6gMreJ0yXozoZtTUMwTRnxRtpaptRe+7lV0+ZPY92UM0hAhbn+rQJRh0mvYKB7CBxKt7CJxVxaYr+iICjiHTCYeocVl2QRsqhOleZUMuL2o25dhLNPj3hshoMFMDT3vkMWLizROPkPEKyS+m2KG2nKxjJAQE1Q1YkZ5iM4ScUmx8G6FTmddOk1rosWSHcKyDObehZ+V0/CqeOVLZjO/zmtVxwNX2VSvAQzLt1qcKpR1okxuSRqQJ7ThvOXOCcYG5xAmvoLAAxstYFlW9LlgVAPf3eQm7+Z560jiqdENQwxJSfCIfNgO76JXBOtO8NrhfiwEP444+u+WTHq4rwnsRwwF3g1CioCj4sEasfCMN5ocoOeBVB6jSmwEF+6LcKkIC9oS/slsQ9X1Q2hmTjXILkrwzTu2laGj7U5MFU33YyGk1uS0dzIXF/uoPJTgRELtodA9HVoecEc8p5dKjkXerUokVocw82SYe8KPfnFlbWy1JvrJ7LAc7NcgZUIN4tnUcXzJhLtbrm5b7Bgc2t01wWH1Y9j0lJLDR/HmDSxE7ggYcMKzztGEXiQ/yld6GS3tmTN28Jp3fD47Q8bDgxoFX/wYp0PXfHUMLmsk6zSjCx/qmUHypzsGLAMhLwYh0bcP0NR3FOjLvx0TnzlB4g/QRBf9mxdPi4BTNFcZk3GMUK3t5gIikr6Unj3OPOS0awEGzU7V+2L/IwM1jOlVRmEBsqGza7+HmRdzOy/EK85WF4aDSXTnrdmDd7xjc64pvOucBRyeXLz1lMzfQfZ2BlEuLhDaFDJW7qGy8guUj5nNgxSE3g+08XmzdT5xyoPjJz/14/kI3+vev4bAhHVsCkPaT2gjL5KT4KJC6Q=="
+  "oculta": "niZc9IKpC+493rgwtYCmPE8cvqDN10o69KC/l0w28B8SlxE/8bTG31Af+EnUgrqa1O7TXq5CxOqQR7aSah/myIOk6Kk6ND9mVtF10N3Sdl0V39QMcQRvRB/TNtSGWbbFi87/oo6EV5wUurnMDffHJUUPP7pyNrKZCk4SaUBXJcaVFhrU+yMnVBsBvNAc/07pYiU2wl4N+r36gVH/CdmLX7Ljgjc394kEzzKv4/jOjux2fW4VuW8vASB4sQ5mrkb2NAo9nyQ9myQezyxd/euJ0b+zCIoyPzFJ4Fe7aqmqH1mlItgy0/24rTiDwRDNj0M1klKDUpuP26gWcxLpPUr5R6BOyQwX5r0z2DTG8ugmRJFtKa8qCsf805gSzQNjhMg7moTE6qEuB1hy8GfhxxUzMMPNFiEvJ9haX5s3Xtwmt3VLUbSdkBEvhlS0Um6jDhi5F/7gXYXNVZzH+MzG37cT0SHOJELDW1jzzlfkYdF3MkEYr01+SXgowzZZK2YAwQD20SaH+DfiEqcKBe8xbFHvXU0b/kY3MRMKxiIih+z0umwcc3mGqZ2X8RKGf/S97hDBQgqrfEBhmI32RwKgHk7pG3gMTstSgKUuUlxlJxQMtA5m89uR5XopwrcGcqAGy58Iz5hwCwATK9BzYzN4oap6g1zUTWL6darU/vmcSkC7bC7dshZGkXozn+Ncao+SLU02wE0BLyCoTofP1PA6ZrpuZEb+tBtaNavbXk3SZlSQUJhQRfDuhbNQUu7iyLSNWXMQaYMDnR59txNDjj23lRA6q0x+FRDHSaO4UFcxH4n+92MaQrqE1FZme1Glp+TNwoeVbWMvDeoiZdrfvVDyn3LyaY/B+SSEvYSeHh8Dm0wQhT9j0pIi7TzhBp9DNiEAEF2lur+ADl2ypkvY4bMI+O7XrgAI6+Ic/gm8Z90vL9V0go/1dAcmrI2x4+WBpENpbGF+O5f/qN96Tjgi1SzUgJGB9H+dNn4CRG9vRucRqIklXO+AFiqYDS1YIGv9+W5T3meJzjoBiaKm6ideucOPrxSrMTtM2OYfon8dyHm7pylD10jAyO1+7k3JgwQKxWy1Drv6yD/uFNPHqcJiOLygLOaJGJYszhRJjhkktq/+vrvHkb6PbejHKUn/L86WXnaffW+wGk3n02qsgfYvEAO2pJMHSIuEjgOxPyo7AaI3hiAxXyBJ8tje/ojI69M/BBgTjxi0uS/pxoF32Nvz2B8gT2VLfJp/3pCx6cX8Lwxd6/gcYxfIENWgaYN6L8noVv324nnj/FulwNdI11nk+ICNstjTCIOB0JFMbo+n07Z36Q5HQIp7LcVAM8K6UIw+3KsYcOqVTKVPNWcto6JIxLwfH9uksIi04jbMBdBmbX+3wChwf8nAiS5h5W7V7tHF95R3Y1OnH7Qnl4hCU2vJCjFt6n66udHAx3uvEA7f1XQVWBC8ZZ4ZQajzV5ttqIHeR7lMcbpz2IkBx1x/0o9o6MUzaS7YZ6Q9jPCVzB+kllXgkVyTbVTcuUdD+l9uliKgcKkAJfh6KildCJ7P+D1wKKruS9Ap6ElQYr4PQlRO2IAZL+ixEHEIN6QhejtxRfB3Qlp0ovI7QstQ5a5HSNPpXBkOn5WUDKKFg2JoBg548UBXsV6Bj3/Q74rTfmBvtqaIJlsEGYv/nuuztn/Xe3LmbmyqqTsW8L1AFIHdjke8jDkNd8qbk/6IqiJlmqd4oihh1GtJ0rq2CrOeZl4Bw/w1UMuKc7V2Bg=="
  },
  {
   "figura": "serpiente",
   "quien": "Novia",
   "pregunta": "¿Dónde me diste el anillo de compromiso?",
-  "oculta": "iEh5hh4xF4LMD1zN++ifk7jRdIXEt8OM0s42IuE8YOy5Jxb7TI1rjqrhIh5JPzPXwuQ4nPJhyGgPG9XVTIS8F9EOOwnNI4vJyR8vXcQAnuM0B6upSEhZLZnVs6hrb11qXbJIeLfHJbtyOoksktczOdrMeNWFFCEoqd97ElUH8okZBpRHbxyG0co/MdzHGhL5bvkv5UPl24Ul7HXpHjN3W2TGuD0TkLMawv5i7Q9u81X7vm7mwrXv8KEVrj7PXVq3mIZHRn3bFm8oaGQKfKzAUUMZgDXgz8z82EIf0W5DQ8CUZ9bC6Co9Pgd6g2tXTxIz+lA+O7/s81rGvJVNrohahe+JQMp+mp32I1lvBeBZ04oxg4goMaLsRl6n7ZxGWUnnQrlnG87dW5H/qUBmPUzruwpehq2lfQXKgnqjd+OFn0Ez59PqpzFafWxj5ZXgAOlkZ03cQyYdl21RXEFUG9FgybpO5PsCbAiYX270b4c0hGzlz29Ba3HcqcRQIN+wfRlVH36UBLJlvzZLpqYJ6Dd/sbF+SdLUWEJUYRxUIJ0pGlhrmiTwySM4Hax33pwitUIm/0SGB61aoPVTWpeSRoH/wBLB0QmTnK+P1/q8YQBrj/A7d6ug0dMYCYnL8iPHdo0+H1cRGBJEYOQiuDZqVvOcPE6WLew8aeiAPqlbO1dzuGrsc63aNlfpCE92KpaLDt0mV53Amzd5/Jh8cxKdTXeeJ+H5GHlDFD1lNnqdXMZ9ieWq6eRGXJYHBB2huS3s9OMUh+mPwvGcjVYK61vDZiYl3IEILR2mBbrcwqZ1vdB5/7pwjfPlQODR9BpHZQoZuqnzxxVv1B7MqrjP6tSAqzsjxV6m8x8cv3Tb9Q0AXJW6tpGrN0BGGEfewMAVi+opmix5MQAjBO7kSCI64PX9pIIQRK24wn3BM0r37Foj9HQaL3nQ60rr0g1Ka6DSzPqqnil3ysunr17X//HG/GEvDxKFiJP/aCZyUg7fyI7AFH0leq0WcL93p6we3wFsIF5rCcOygtHWKjEgHlGv92JNrv2t8Zqy7qUE/CVD3Iq7Vi30NJPcndyjJehsg9a8cbhCBtGJCzD7VBVmP1sin7FGRspo4gkffGZG1iSMSf49fr0ZJbaLBikHyihQ1epMpA=="
+  "oculta": "vtbG5gBnCxL4GiDBxfthUO5puPbV+NUJQXcTQUAbsZwfW0OZsM/FqR1g5ZBi9bDZdGPlfbuPwwTUgl0KuAZ+WoPbi8Cj2KvF2ZIQmM99OjrRHodkETvLYdlKyR2rMlaYzHwhZCgbSonuzB8zl8B2OY8tZEPHRSz8RIkNPaFAgxYsLA/q+CN1rZnrlcNrukyRUCbFhKVc2egtBrjplLNgBz7mtwgb6QPFsp67UAQZFzZ+u63dB+eegpbAP3FDA6l74prJzICWsRV0a2QeGw984EszfqqF+7Vk3142PzNoFdUv1LehuGHo6cWbUU5EArmONWw4T37mPsLEz8o/An/BvXy3oDE43rCi9kqDhTysm00G3kbyXyLc8tK8lP8namZAjEy8slSNsX1Xm6Y8KiNIJ6cRmCBN4eHfSoIEQM3mgjyACBTH/zfVv+n3iWyd+tRRwoh8z84UhnuYyJCYmeQmrumOMAJK6/fIHjSEeRyXCQScGclBhLuAw1HBFs4G265RGPq5QH+mJ0k8stJTN0yLRxDaUpuRc1eAOi+OlqFO7yip2ZI6gm8frSr17iIDaUGVpL5JGiQ3ejV/8BFTsC5X9al1ww519BR8UMlSk02RfCGxaexlaHpNpcMrocSms/OtS1AfaiOJW/i9XLt476LbIx3q1+HdYxN6Pr3OvYI3A23Zy1OEqc9ftFNNhTJ1wsaO5h3zXpvR4Vs3Lg5qsFB3PoiwkIwcV6KKOMkgMw27/laNIanrr1JC5iLbZMHwd45K7mi24ei7PpNl3K+amlSyvd49l3SNyKUpL2Nm27WfjcK/iQwoDQ1wa9efR8ElqKkDkpUP0L9noVw20XWXe4MUIUHSEopgrHgHAk6zolfuV222bXR2oNWk5Zswv09KDjsOEMRbX1kU/nbW4LhanhP8Wads/ewvliyXp9/p6oUFU0UEMc1mtWjK+yzMqUqiKcMjfVK+OltHGgq6PKnlDh37HJvQ0XpNVc1OD5g6Vr2UP3uVzCGX9T4ZrrEqkpJQ4PAtRhyO1A0seVL4TpEeUAvGvceD9zwK8vEYpL342lK1CARsaHQV4Cr7XXU3Th7eCdqaYJhkKGhau5xK+MvcLBDNnAuCeqVboN1sblLpTrFkuy4kxH4wfpeBwgDQVw=="
  }
 ];
 /*CARTAS>>*/
@@ -689,6 +690,7 @@ return { casco, guantes, nota, clave, serpiente, aurora };
 })();
 const figura = p => FIGURAS[p.figura] ? `<span class="fig"><svg viewBox="0 0 100 100" aria-hidden="true">${FIGURAS[p.figura]}</svg></span>` : `<span class="bola"></span>`;
 
+const NOMBRE = { aurora: 'mamá', casco: 'papá', guantes: 'Arturo', clave: 'Rosselin', nota: 'Rosselin', serpiente: 'Wendy' };
 const DESC = { casco: 'el casco', guantes: 'los guantes de box', clave: 'la clave de sol', nota: 'la nota de sol', serpiente: 'la serpiente', aurora: 'la esfera de aurora boreal' };
 /* Esferas: se acomodan solas según cuántas personas haya */
 const tonos = ['#e03140','#f4c45a','#e9e4da','#c2367a','#3f8fd8','#e8742c'];
@@ -1134,6 +1136,7 @@ const consultar = async () => {
   } catch { enLinea = false; }
   consultando = false; pintarVoz();
 };
+const lista = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l.at(-1) : l.join('');
 const pintarVoz = () => {
   const faltan = FAMILIA.filter(p => !vistas.includes(p.figura));
   const libre = previa() || faltan.length === 0;
@@ -1141,8 +1144,8 @@ const pintarVoz = () => {
   $('voz').classList.toggle('libre', libre);
   document.querySelectorAll('.esfera').forEach(b => b.classList.toggle('leida', vistas.includes(FAMILIA[+b.dataset.i]?.figura)));
   const n = FAMILIA.length - faltan.length;
-  $('vozCuenta').textContent = libre && !faltan.length ? '' : `Van ${n} de ${FAMILIA.length}` + (faltan.length ? ` · Faltan: ${faltan.map(p => DESC[p.figura]).join(', ')}` : '');
-  $('vozFaltan').innerHTML = FAMILIA.map(p => `<span class="${vistas.includes(p.figura) ? 'si' : 'no'}" title="${esc(DESC[p.figura] || '')}">${mini(p.figura)}</span>`).join('');
+  $('vozCuenta').textContent = libre && !faltan.length ? '' : `Van ${n} de ${FAMILIA.length}` + (faltan.length ? ` · Faltan: ${lista(faltan.map(p => NOMBRE[p.figura] || DESC[p.figura]))}` : '');
+  $('vozFaltan').innerHTML = FAMILIA.map((p, i) => `<span class="${vistas.includes(p.figura) ? 'si' : 'no'}" title="${esc(NOMBRE[p.figura] || '')}">${miniAparte(p.figura, 'vf' + i)}</span>`).join('');
   $('vozTxt').textContent = libre
     ? (previa() && faltan.length ? 'Vista previa: el mensaje se abre antes de tiempo.' : '¡Ya todos abrieron su carta! Ya pueden escuchar el mensaje.')
     : (enLinea === false ? 'Se abre cuando las cinco cartas estén leídas. Sin conexión, solo cuenta lo leído en este celular.'
